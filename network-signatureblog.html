@@ -646,8 +646,9 @@ form.addEventListener("submit", async function (e) {
         }
 
     } catch (error) {
-        status.textContent = "Something went wrong. Please try again.";
-    }
+    console.error("Form submission error:", error);
+    status.textContent = "Error: " + error.message;
+}
 
     button.disabled = false;
     button.textContent = "Submit Application";
