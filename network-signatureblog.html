@@ -497,8 +497,11 @@ footer a {
 
         <!-- Connect this form to your form service or backend -->
 
-        <form action="#" method="post">
-
+        <form
+    id="writerApplicationForm"
+    action="https://writer-application-handler-signaturelettersblog.workers.dev"
+    method="POST"
+>
             <label for="name">Full Name</label>
             <input type="text" id="name" name="name"
             placeholder="Your name" required>
@@ -543,6 +546,7 @@ footer a {
             </button>
 
         </form>
+        <p id="form-status" role="status"></p>
     </section>
 
 </div>
@@ -611,6 +615,41 @@ footer a {
     </p>
 
 </footer>
+    <script>
+const form = document.getElementById("writerApplicationForm");
+const status = document.getElementById("form-status");
+
+form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            status.textContent = "Application submitted successfully!";
+            form.reset();
+        } else {
+            status.textContent = result.error || "Submission failed.";
+        }
+
+    } catch (error) {
+        status.textContent = "Something went wrong. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "Submit Application";
+});
+</script>
 
 </body>
 </html>
