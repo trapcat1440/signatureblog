@@ -1,107 +1,90 @@
-  <?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
-       <loc>https://signaturelettermedia.xyz/</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>1.0000</priority>
+    <loc>https://signaturelettermedia.xyz/</loc>
+    <priority>1.0</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/storesignatureblog.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://signaturelettermedia.xyz/storesignatureblog.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/network-signatureblog.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://signaturelettermedia.xyz/network-signatureblog.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/nothingnew-signature-new-facts.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/nothingnew-signature-new-facts.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/clothing-release-news-monthly.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/clothing-release-news-monthly.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/Hollywood-blog-news-daily.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/Hollywood-blog-news-daily.html</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/index.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/index.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/revinup.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/revinup.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/audiofile.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/audiofile.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory3/ecommerceblog.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory3/ecommerceblog.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/index.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/index.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/signatureblog-media-archieve.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/signatureblog-media-archieve.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/storesignatureblog.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/storesignatureblog.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory2/Certificates.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory2/Certificates.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/index.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/index.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/hollywoodex.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/hollywoodex.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/radar-newest-articles.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/radar-newest-articles.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://signaturelettermedia.xyz/directory1/raremoments.html</loc>
-       <lastmod>2026-12-01T00:56:26+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://signaturelettermedia.xyz/directory1/raremoments.html</loc>
+    <priority>0.6</priority>
   </url>
+
 </urlset>
+
