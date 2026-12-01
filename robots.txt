@@ -1,4 +1,4 @@
-Sitemap: https://clublss.com/sitemap.xml
+User-agent: *
+Allow: /
 
-User-agent: * 
-Disallow:
+Sitemap: https://signaturelettermedia.xyz/sitemap.xml
