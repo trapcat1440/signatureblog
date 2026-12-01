@@ -4,72 +4,37 @@
 
   <url>
     <loc>https://signaturelettermedia.xyz/</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-30T00:00:00Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://signaturelettermedia.xyz/storesignatureblog.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-30T00:00:00Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://signaturelettermedia.xyz/directory1/</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-30T00:00:00Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.64</priority>
+    <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://signaturelettermedia.xyz/directory2/</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-30T00:00:00Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.64</priority>
+    <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://signaturelettermedia.xyz/directory3/</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-30T00:00:00Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.64</priority>
-  </url>
-
-  <url>
-    <loc>https://signaturelettermedia.xyz/directory1/Hollywood-blog-news-daily.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://signaturelettermedia.xyz/directory2/clothing-release-news-monthly.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://signaturelettermedia.xyz/directory3/nothingnew-signature-new-facts.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://signaturelettermedia.xyz/directory3/audiofile.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-
-  <url>
-    <loc>https://signaturelettermedia.xyz/directory3/ecommerceblog.html</loc>
-    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
 
 </urlset>
