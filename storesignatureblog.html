@@ -1,1825 +1,555 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <!-- TrustBox script -->
-<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-
-<!-- End TrustBox script -->
-<!-- MailerLite Universal -->
-<script>
-(function(w,d,e,u,f,l,n){
-    w[f]=w[f]||function(){
-        (w[f].q=w[f].q||[]).push(arguments);
-    },
-    l=d.createElement(e),
-    l.async=1,
-    l.src=u,
-    n=d.getElementsByTagName(e)[0],
-    n.parentNode.insertBefore(l,n);
-})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-
-ml('account', '2362560');
-</script>
-<!-- End MailerLite Universal -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Signature & Letters Blog Marketplace</title>
-
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        background: #d7d7d7;
-        margin: 0;
-        color: black;
-    }
-
-    header {
-        background: teal;
-        color: black;
-        padding: 10px;
-        font-size: 20px;
-        font-weight: bold;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .home-btn {
-        color: white;
-        text-decoration: underline;
-        font-size: 14px;
-    }
-
-    .moving-text {
-        background: #ffffcc;
-        border-bottom: 1px solid #999;
-        padding: 6px;
-        font-size: 13px;
-        white-space: nowrap;
-        overflow: hidden;
-    }
-
-    .moving-text span {
-        display: inline-block;
-        padding-left: 100%;
-        animation: scroll 18s linear infinite;
-    }
-
-    @keyframes scroll {
-        from { transform: translateX(0); }
-        to { transform: translateX(-100%); }
-    }
-
-    main {
-        width: 95%;
-        max-width: 1200px;
-        margin: 20px auto;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-        align-items: stretch;
-    }
-
-    .listing {
-        box-sizing: border-box;
-        min-width: 0;
-        background: teal;
-        border: 1px solid #999;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        padding: 12px;
-        gap: 10px;
-        height: 100%;
-    }
-
-    .listing > a:first-child {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .listing img {
-        display: block;
-        width: 100%;
-        max-width: 220px;
-        height: 180px;
-        object-fit: contain;
-        border: 1px solid #ccc;
-        background: white;
-        margin: 0 auto;
-    }
-
-    .details {
-        flex: 1;
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    @media (max-width: 560px) {
-        main {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .listing {
-            padding: 8px;
-        }
-
-        .listing img {
-            height: 130px;
-        }
-
-        .title {
-            font-size: 14px;
-        }
-    }
-
-    @media (max-width: 360px) {
-        main {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .title {
-        font-size: 16px;
-        color: yellow;
-        font-weight: bold;
-        margin-bottom: 5px;
-        text-decoration: underline;
-    }
-
-    .description {
-        font-size: 13px;
-        color: black;
-        margin-bottom: 8px;
-    }
-
-    .meta {
-        font-size: 12px;
-        color: #666;
-    }
-
-    .employee {
-        margin-top: 8px;
-        font-size: 12px;
-    }
-
-    .employee strong {
-        color: #000;
-    }
-
-    .rating {
-        font-size: 12px;
-        color: #ff9900;
-        margin-top: 5px;
-    }
-
-    .buy {
-        margin-top: 10px;
-        display: inline-block;
-        font-size: 13px;
-        color: yellow;
-        text-decoration: underline;
-        cursor: pointer;
-    }
-
-    footer {
-        text-align: center;
-        font-size: 12px;
-        padding: 20px;
-        color: #333;
-    }
-
-    /* Christmas makeover */
-    :root {
-        --christmas-green: #0b5137;
-        --christmas-deep: #073b2a;
-        --christmas-red: #a51f32;
-        --christmas-gold: #f4d58d;
-        --winter-cream: #fffaf0;
-    }
-
-    body {
-        background: linear-gradient(135deg, #e8f4f1 0%, #fffaf0 48%, #e4edf7 100%);
-        color: #18352b;
-    }
-
-    header {
-        background: linear-gradient(110deg, var(--christmas-deep), var(--christmas-green));
-        color: #fffaf0;
-        border-bottom: 3px solid var(--christmas-gold);
-        box-shadow: 0 3px 12px rgba(0, 35, 22, .18);
-    }
-
-    header a {
-        color: #ffe7ad;
-    }
-
-    .home-btn {
-        color: #fff;
-    }
-
-    .moving-text {
-        background: linear-gradient(90deg, #8e1729, #b52b3b, #8e1729);
-        color: #fffaf0;
-        border-bottom: 2px solid var(--christmas-gold);
-    }
-
-    .listing {
-        background: linear-gradient(155deg, #126044, #08452f);
-        border: 1px solid #d8bd78;
-        border-radius: 12px;
-        box-shadow: 0 5px 14px rgba(15, 55, 39, .16);
-        color: #fffaf0;
-        transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .listing:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 9px 20px rgba(15, 55, 39, .22);
-    }
-
-    .listing img {
-        border: 2px solid #e8d49b;
-        border-radius: 8px;
-    }
-
-    .title {
-        color: #ffe29a;
-    }
-
-    .description,
-    .employee,
-    .employee strong {
-        color: #fffaf0;
-    }
-
-    .meta {
-        color: #d8e8df;
-    }
-
-    .rating {
-        color: #ffd36b;
-    }
-
-    .buy {
-        color: #ffe29a;
-        font-weight: bold;
-    }
-
-    footer {
-        background: #073b2a;
-        color: #fffaf0;
-        border-top: 3px solid var(--christmas-gold);
-        margin-top: 24px;
-    }
-
-    /* Snow is decorative only, so it never blocks links or buttons. */
-    #christmas-snow {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 9999;
-        aria-hidden: true;
-    }
-
-    .snowflake {
-        position: absolute;
-        top: -12vh;
-        left: var(--snow-left);
-        color: #fff;
-        opacity: var(--snow-opacity);
-        font-size: var(--snow-size);
-        line-height: 1;
-        text-shadow: 0 0 5px rgba(80, 130, 160, .45);
-        user-select: none;
-        will-change: transform;
-        animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
-    }
-
-    @keyframes snowfall {
-        0% {
-            transform: translate3d(0, -12vh, 0) rotate(0deg);
-        }
-        100% {
-            transform: translate3d(var(--snow-drift), 115vh, 0) rotate(360deg);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .snowflake {
-            animation: none;
-            display: none;
-        }
-        .listing {
-            transition: none;
-        }
-        .listing:hover {
-            transform: none;
-        }
-    }
-
-</style>
-<link rel="icon" href="https://i.imghippo.com/files/Ngr2023LA.png" type="image/png">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse featured products at the Signature & Letters Blog Marketplace.">
+  <title>Signature &amp; Letters Blog Marketplace</title>
+  <style>
+    :root{--green:#174b36;--deep-green:#103626;--gold:#d7b56d;--ink:#26332d;--muted:#68736d;--paper:#f6f4ed;--line:#e8e1d4}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit}
+    .site-header{padding:20px 16px 24px;background:linear-gradient(135deg,#103626,#1d6045);color:#fff;text-align:center}
+    .brand-image{display:block;width:min(88%,440px);height:auto;margin:0 auto 12px}
+    .site-header h1{margin:8px 0;font:700 clamp(1.7rem,4vw,2.6rem) Georgia,serif}
+    .site-header p{margin:0;color:#f3e8ca}
+    .header-rule{width:108px;height:3px;margin:16px auto 0;background:var(--gold)}
+    /* Continuously scrolling partner-logo banner */
+    .partner-marquee{position:relative;overflow:hidden;width:100%;padding:8px 0;background:#fffaf0;border-bottom:1px solid var(--line)}
+    .partner-marquee-track{display:flex;width:max-content;will-change:transform;animation:partner-scroll 24s linear infinite}
+    .partner-marquee-group{display:flex;flex:0 0 auto;align-items:center;gap:42px;padding:0 24px}
+    .header-partner{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:150px;min-height:92px;padding:7px 12px}
+    .header-partner a{display:flex;align-items:center;justify-content:center}
+    .header-partner img{display:block;width:auto;height:auto;max-width:190px;max-height:92px;object-fit:contain}
+    .partner-marquee:hover .partner-marquee-track,.partner-marquee:focus-within .partner-marquee-track{animation-play-state:paused}
+    @keyframes partner-scroll{to{transform:translateX(-50%)}}
+    main{width:min(1440px,96%);margin:22px auto 36px}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .billboard{grid-column:1/-1;position:relative;overflow:hidden;min-width:0;margin:4px 0 10px;border:1px solid #d8c79f;border-radius:14px;background:linear-gradient(120deg,#123b2b,#286247);box-shadow:0 5px 18px #1b35241c}
+    .billboard-heading{position:absolute;z-index:4;top:10px;left:13px;padding:5px 9px;border-radius:20px;background:#fffdf0e8;color:#234332;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+    .billboard-track{position:relative;min-height:178px}
+    .billboard-slide{display:none;position:relative;min-height:178px;align-items:center;justify-content:center;color:#fff;text-decoration:none;isolation:isolate}
+    .billboard-slide.is-active{display:flex}
+    .billboard-slide img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+    .billboard-slide.has-image:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#102c20d9,#102c2050)}
+    .billboard-slide:not(.has-image){background:radial-gradient(ellipse at 20% 30%,#397a56 0%,#1d573c 48%,#103626 100%)}
+    .billboard-copy{width:min(920px,90%);padding:37px 20px 30px;text-align:center;text-shadow:0 2px 5px #0008}
+    .billboard-copy h2{margin:0 0 8px;font:700 clamp(1.35rem,3vw,2.25rem) Georgia,serif}
+    .billboard-copy p{margin:0;font-size:clamp(.9rem,1.6vw,1.08rem);line-height:1.45}
+    .billboard-dots{position:absolute;z-index:5;right:0;bottom:10px;left:0;display:flex;justify-content:center;gap:8px}
+    .billboard-dot{width:10px;height:10px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff70;cursor:pointer}
+    .billboard-dot[aria-current="true"]{background:#fff}
+    .listing{display:flex;min-width:0;overflow:hidden;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 3px 12px #1b35240b;transition:transform .18s ease,box-shadow .18s ease}
+    .listing:hover{transform:translateY(-3px);box-shadow:0 8px 20px #1b35241a}
+    .product-image-link{display:flex;height:220px;align-items:center;justify-content:center;padding:12px;background:#fff}
+    .product-image-link img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+    .details{display:flex;flex:1;flex-direction:column;padding:14px}
+    .details h2{margin:0 0 9px;color:#24392e;font:700 1.02rem/1.35 Georgia,serif}
+    .employee{margin:0 0 14px;color:var(--muted);font-size:.82rem}
+    .employee:empty{display:none}
+    .buy-link{display:block;margin-top:auto;padding:11px 14px;border-radius:7px;background:var(--green);color:#fff;text-align:center;text-decoration:none;font-weight:700}
+    .buy-link:hover,.buy-link:focus-visible{background:var(--deep-green)}
+    .disclosure{max-width:900px;margin:18px auto 24px;padding:0 14px;color:var(--muted);font-size:.78rem;line-height:1.5;text-align:center}
+    .integration-placeholder{width:min(1000px,94%);margin:22px auto;padding:18px;border:2px dashed #c9b98e;border-radius:10px;background:#fffdf7;color:var(--muted);text-align:center}
+    .integration-placeholder strong{display:block;margin-bottom:5px;color:#34463a}
+    .site-footer{padding:28px 16px;background:#123b2b;color:#f7f0df;text-align:center;font-size:.9rem}
+    .site-footer p{margin:7px 0}
+    #christmas-snow{position:fixed;z-index:20;inset:0;overflow:hidden;pointer-events:none}
+    .snowflake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 4px #789;animation:fall linear infinite;opacity:.8}
+    @keyframes fall{to{transform:translateY(110vh) translateX(35px)}}
+    @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:700px){main{width:94%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image-link{height:170px}.details{padding:11px}.details h2{font-size:.94rem}.buy-link{padding:10px 8px;font-size:.88rem}.billboard-track,.billboard-slide{min-height:150px}}
+    @media(max-width:420px){.product-image-link{height:145px}.employee{font-size:.75rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.partner-marquee-track{animation:none!important;transform:none!important}}
+  </style>
 </head>
-
 <body>
+  <div id="christmas-snow" aria-hidden="true"></div>
+  <header class="site-header">
+    <img class="brand-image" src="https://i.postimg.cc/9Qd3NRsM/Signature-Blog-Store-(5).png" alt="Signature &amp; Letters Blog Marketplace">
+    <h1>Signature &amp; Letters Blog Marketplace</h1>
+    <p>Thoughtful finds, special offers &amp; featured favorites</p>
+    <div class="header-rule" aria-hidden="true"></div>
+  </header>
 
-<div id="christmas-snow" aria-hidden="true"></div>
-
-
-<header>
-    <div>Signature & Letters Blog MarketPlace</div>
-    <p></p>
-    <a class="home-btn" href="https://clublss.com/">Home</a>
-</header>
-
-<header class="shop-header">
-
-  <div class="membership-link">
-    <a href="https://link.amazon/A0bxSVKgD">
-      Quality Brands
-    </a>
-  </div>
-
-
-
-  <div class="brand-logos">
-
-    <a href="https://www.jdoqocy.com/click-101756007-15472991" target="_top">
-      <img
-        src="https://www.awltovhc.com/image-101756007-15472991"
-        alt="Shop Best Brands"
-        class="main-logo"
-      />
-    </a>
-
-    <a href="https://www.dpbolvw.net/click-101756007-15846484" target="_top">
-<img src="https://www.lduhtrp.net/image-101756007-15846484" width="321" height="361" alt="Verizon Wireless Logo 300x300" border="0"/></a>
-    
-    
-    <a href="https://www.dpbolvw.net/click-101756007-17161412" target="_top">
-     <img src="https://www.tqlkg.com/image-101756007-17390033" width="128" height="131" alt="Lighting New York | Save up to 70% Off with code: CYBER | Shop Now" border="0"
-      
-    </a>
-
-  </div>
-
-</header>
-
-<style>
-.shop-header {
-  text-align: center;
-  padding: 25px 15px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.membership-link {
-  margin-bottom: 20px;
-}
-
-.membership-link a {
-  color: #ffffff;
-  background: #222222;
-  padding: 12px 24px;
-  text-decoration: none;
-  border-radius: 5px;
-  display: inline-block;
-  font-weight: bold;
-}
-
-.shop-header h1 {
-  font-size: 32px;
-  margin: 20px 0;
-  color: #222222;
-}
-
-.brand-logos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  margin: 20px auto;
-}
-
-.brand-logos a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 100%;
-}
-
-.brand-logos img {
-  display: block;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-.main-logo {
-  width: 600px;
-}
-
-.brand-logo {
-  width: 264px;
-}
-
-@media (max-width: 600px) {
-  .shop-header h1 {
-    font-size: 25px;
-  }
-
-  .brand-logos {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .main-logo {
-    width: 100%;
-    max-width: 450px;
-  }
-
-  .brand-logo {
-    width: 220px;
-  }
-}
-</style>
+  <!-- PARTNER LOGO SCROLLING BANNER
+       Add each additional partner by copying a .header-partner block inside .partner-marquee-group.
+       The script duplicates the group for a seamless continuous scroll. -->
+  <section class="partner-marquee" aria-label="Marketplace partners">
+     <span style="color: black; display: block; text-align: center;">Partners</span>
+    <div class="partner-marquee-track">
+      <div class="partner-marquee-group">
+        <div class="header-partner">
+          <a href="https://www.dpbolvw.net/click-101756007-17161412" target="_top" rel="noopener sponsored">
+            <img src="https://www.tqlkg.com/image-101756007-17390033" width="128" height="131" alt="Lighting New York | Save up to 70% Off with code: CYBER | Shop Now" loading="lazy">
+          </a>
+          <a href="https://www.anrdoezrs.net/click-101756007-17014325" target="_top">
+<img src="https://www.tqlkg.com/image-101756007-17014325" width="500" height="300" alt="DirectDeals Logo Banner" border="0"/></a>
+<a href="https://www.kqzyfj.com/click-101756007-17177438" target="_top">
+<img src="https://www.lduhtrp.net/image-101756007-17177438" width="88" height="31" alt="KSP Performance" border="0"/></a>
+<a href="https://www.tkqlhce.com/click-101756007-11944134" target="_top">
+<img src="https://www.tqlkg.com/image-101756007-11944134" width="150" height="40" alt="" border="0"/></a>
+<a href="https://www.jdoqocy.com/click-101756007-11921710" target="_top">
+<img src="https://www.lduhtrp.net/image-101756007-11921710" width="120" height="60" alt="" border="0"/></a>
 
 
-<div class="moving-text">
-    <span>🔥 Welcome to our blog marketplace • Save 60% on every item • Ship fast   • Christmas Specials are here save any amount  🔥</span>
-</div>
-
-<main>
-
-    <!-- ITEM 1 -->
-    
-    
-    
-        
-    
-    
-    
-    
-    
-    
-                          <div class="listing">
-
-       <a href="https://www.dpbolvw.net/click-101756007-17326004?url=https%3A%2F%2F945industries.com%2Fproducts%2Fqapl-ultragrid%E2%84%A2-coyote-brown-concealment-bag-only%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45803713003706&cjsku=BAG-SUMMIT-L-COYOTE-BROWN-3713003706">
-        <img src="https://cdn.shopify.com/s/files/1/0660/8909/1258/files/SummitLcoyotebrown1.jpg?v=1772844012">
-         </a>
-<div class="details">
-        <div class="title">
-  QAPL UltraGrid™ Coyote Brown Concealment Bag Only </div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Micheal G.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-17326004?url=https%3A%2F%2F945industries.com%2Fproducts%2Fqapl-ultragrid%E2%84%A2-coyote-brown-concealment-bag-only%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45803713003706&cjsku=BAG-SUMMIT-L-COYOTE-BROWN-3713003706">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-                      <div class="listing">
-
-       <a href="https://www.anrdoezrs.net/click-101756007-15454440?url=https%3A%2F%2Fwww.dreampairs.com%2Fproducts%2Fwomens-pointed-toe-stiletto-heels-with-bows-sdpu2322w%3Fcolor%3D1874&cjsku=D225-FA1PU1Y143-AA02WJ-316553603631">
-        <img src="https://s3.us-east-2.amazonaws.com/cdnimg.miraclemilesit.cn/dreampairshoes/product/product/2023-03-20/8124/02%3A28--BLACK-1.jpg">
-         </a>
-<div class="details">
-        <div class="title">
-  DREAM PAIRS Silky Pointed Toe Bow Stiletto Heel Pumps </div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Michelle S.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-15454440?url=https%3A%2F%2Fwww.dreampairs.com%2Fproducts%2Fwomens-pointed-toe-stiletto-heels-with-bows-sdpu2322w%3Fcolor%3D1874&cjsku=D225-FA1PU1Y143-AA02WJ-316553603631">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-                  <div class="listing">
-
-       <a href="https://www.jdoqocy.com/click-101756007-15750239?url=https%3A%2F%2Fsnapsclothing.com%2Fproducts%2Fthe-rambler-nomad-long-sleeve-1%3Fvariant%3D43812910629032%26currency%3DUSD%26utm_medium%3Dproduct_sync%26utm_source%3Dgoogle%26utm_content%3Dsag_organic%26utm_campaign%3Dsag_organic&cjsku=shopify_US_7842940092584_43812910629032">
-        <img src="https://cdn.shopify.com/s/files/1/0602/0530/1928/files/Untitleddesign_26.png?v=1685670114">
-         </a>
-<div class="details">
-        <div class="title">
-Men's Classic Pearl Snap Shirt | Snaps Clothing    </div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Micheal G.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-15750239?url=https%3A%2F%2Fsnapsclothing.com%2Fproducts%2Fthe-rambler-nomad-long-sleeve-1%3Fvariant%3D43812910629032%26currency%3DUSD%26utm_medium%3Dproduct_sync%26utm_source%3Dgoogle%26utm_content%3Dsag_organic%26utm_campaign%3Dsag_organic&cjsku=shopify_US_7842940092584_43812910629032">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-                  <div class="listing">
-
-       <a href="https://www.jdoqocy.com/click-101756007-16990770?url=https%3A%2F%2Fwww.verizon.com%2Fsmartphones%2Fmotorola-razr-2026%2F%3Fsku%3Dsku6048181%26edgeTerm%3D36&cjsku=MOTXT2657V1">
-        <img src="https://www.tqlkg.com/image-101756007-16990770?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fmotorola-razr-2026-pantone-hematite-motxt2657v1">
-         </a>
-<div class="details">
-        <div class="title">
-Motorola razr 128GB in Pantone Hematite</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Micheal G.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tqlkg.com/image-101756007-16990770?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fmotorola-razr-2026-pantone-hematite-motxt2657v1">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-                        <div class="listing">
-
-       <a href="https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fturtle-beach-stealth-600-wireless-gen-3-gaming-headset-for-ps-xbox-series-x%7Cs-switch-pc%2F%3Fsku%3Dsku6018638&cjsku=TBS-3102-15">
-        <img src="https://www.lduhtrp.net/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Ftbs-3102-15-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp">
-         </a>
-<div class="details">
-        <div class="title">
-Turtle Beach Stealth 600 Wireless Gen 3 Gaming Headset for PS/Xbox Series X|S/Switch/PC - White </div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Troy F.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fturtle-beach-stealth-600-wireless-gen-3-gaming-headset-for-ps-xbox-series-x%7Cs-switch-pc%2F%3Fsku%3Dsku6018638&cjsku=TBS-3102-15">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-                    <div class="listing">
-
-       <a href="https://link.amazon/B0cvTnkPc">
-        <img src="https://m.media-amazon.com/images/I/718Z7Lgl3JL._AC_SL1500_.jpg">
-         </a>
-<div class="details">
-        <div class="title">
-Polaroid Now 3rd Generation I-Type Instant Film Camera</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Destiny A.(Blogger)<p>Affliate Guarantee</p></div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://link.amazon/B0cvTnkPc">View Item</a>
-        </div>
-    </div>
-    
-    
-                <div class="listing">
-
-       <a href="https://link.amazon/B05NW8a8C">
-        <img src="https://m.media-amazon.com/images/I/515FE+S4yLL._AC_SL1500_.jpg">
-         </a>
-<div class="details">
-        <div class="title">Beats Solo 4 - Wireless On-Ear Bluetooth Headphones</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong>David P.(Blogger)<p>Affliate Guarantee</p></div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://link.amazon/B05NW8a8C">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-            <div class="listing">
-
-       <a href="https://www.anrdoezrs.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Ftom-ford-velvet-orchid-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-1-0-oz%26wmc-currency%3DUSD&cjsku=FST103ga">
-        <img src="https://www.fragranceshop.com/wp-content/uploads/2025/04/fst103.jpg">
-         </a>
-<div class="details">
-        <div class="title">Tom Ford Velvet Orchid for Women by Tom Ford</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong>Jazmond I.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Ftom-ford-velvet-orchid-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-1-0-oz%26wmc-currency%3DUSD&cjsku=FST103ga">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-        <div class="listing">
-
-       <a href="https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fjimmy-choo-fever-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-3-3-oz%26wmc-currency%3DUSD&cjsku=FS89911ga">
-        <img src="https://www.fragranceshop.com/wp-content/uploads/2024/06/fs89911.jpg">
-         </a>
-<div class="details">
-        <div class="title">Jimmy Choo Fever Perfume for Women by Jimmy Choo</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Jessica M.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fjimmy-choo-fever-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-3-3-oz%26wmc-currency%3DUSD&cjsku=FS89911ga">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    <div class="listing">
-
-       <a href="https://www.dpbolvw.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fkim-kardashian-gold-for-women%2F%3Fattribute_pa_size%3Dtype-perfume-oil-1-3-oz-roll-on%26wmc-currency%3DUSD&cjsku=FL389ga">
-        <img src="https://www.fragranceshop.com/wp-content/uploads/2024/06/perfume_oil-289_1.jpg">
-         </a>
-<div class="details">
-        <div class="title">Kim Kardashian Gold Perfume for Women by Kim Kardashian</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Tiffany A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fkim-kardashian-gold-for-women%2F%3Fattribute_pa_size%3Dtype-perfume-oil-1-3-oz-roll-on%26wmc-currency%3DUSD&cjsku=FL389ga">View Item</a>
-        </div>
-    </div>
-     <div class="listing">
-
-       <a href="https://www.anrdoezrs.net/click-101756007-14571050?url=https%3A%2F%2Fwww.graphicaudio.net%2Fvampire-hunter-d-volume-2-raiser-of-gales.html&cjsku=VAMPIREHUNTERD02">
-        <img src="https://www.awltovhc.com/image-101756007-14571050?imgurl=https%3A%2F%2Fwww.graphicaudio.net%2Fmedia%2Fcatalog%2Fproduct%2F9%2F7%2F9781685085339.jpg">
-         </a>
-<div class="details">
-        <div class="title">Vampire Hunter D 2: Raiser of Gales| Graphic Audio</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Josh A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-14571050?url=https%3A%2F%2Fwww.graphicaudio.net%2Fvampire-hunter-d-volume-2-raiser-of-gales.html&cjsku=VAMPIREHUNTERD02">View Item</a>
-        </div>
-    </div>
- <div class="listing">
-
-       <a href="https://amzn.to/4gxHBIB">
-        <img src="https://m.media-amazon.com/images/I/81VnMVAjCrL._AC_SL1500_.jpg">
-         </a>
-<div class="details">
-        <div class="title">Goliath The Sims Board Game | Family Strategy Game | Craft Your Story, Collect Matching SIMbols | 2-5 Players, Ages 12+</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Ashly A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4gxHBIB">View Item</a>
-        </div>
-    </div>
-
-    <div class="listing">
-       <a href="https://amzn.to/4hZwjhm">
-        <img src="https://m.media-amazon.com/images/I/61WWrHPi42L._AC_SX569_.jpg">
-         </a>
-<div class="details">
-        <div class="title">Rechargeable Automatic Cat Toy, 3-Mode Touch-Activated Interactive Toy with Random Motion, Concealed Feather & Squeaky Sound for Indoor Cats & Kittens (Blue)</div>
-<div class="description">
-    </div>
- <div class="employee"><strong>Employee:</strong> Ashly A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4xlCXmN">View Item</a>
-        </div>
-    </div>
-
-
-        <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fmerchandise%2Fmms-pillow-sets%2Fct2367-p.html%3Fcolor%3Dyellow&cjsku=2000896588">
-            <img src="https://www.awltovhc.com/image-101756007-15872736?imgurl=https%3A%2F%2Fcdn.media.amplience.net%2Fi%2Fmarsmmsprod%2Fct2367_img_02_2000896588">
-        </a>
-        <div class="details">
-            <div class="title">M&M’S® pillow sets (Product Feed)
-        </div>
-        <div class="description">M&M’S® pillow sets (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Ashly A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fmerchandise%2Fmms-pillow-sets%2Fct2367-p.html%3Fcolor%3Dyellow&cjsku=2000896588" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.dpbolvw.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fgifts%2Fcandy-dispenser-customized%2Fct1202-p.html&cjsku=701130-J3134">
-            <img src="https://www.ftjcfx.com/image-101756007-15872736?imgurl=https%3A%2F%2Fcdn.graphics.amplience.net%2Fv1%2Fmedia%2Fgraphics%2Fi%2Fmarsmmsprod%2Fct1202_img_01_701130-J3134">
-        </a>
-        <div class="details">
-            <div class="title">M&M's candy dispenser with custom packaging (Product Feed)
-        </div>
-        <div class="description">M&M's candy dispenser with custom packaging (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Ashly A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fgifts%2Fcandy-dispenser-customized%2Fct1202-p.html&cjsku=701130-J3134" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.dpbolvw.net/click-101756007-17125894?url=https%3A%2F%2Fodenson.com%2Fbeard-shaper&cjsku=US-0-EN-71">
-            <img src="https://odenson.com/cdn/shop/files/beard_shaper.webp?v=1767037465&width=600">
-        </a>
-        <div class="details">
-            <div class="title">Odenson Beard Shaper - Shape & Style Your Beard - Light & Natural Hold (Product Feed)
-        </div>
-        <div class="description">Odenson Beard Shaper - Shape & Style Your Beard - Light & Natural Hold (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Seth A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-17125894?url=https%3A%2F%2Fodenson.com%2Fbeard-shaper&cjsku=US-0-EN-71" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.tkqlhce.com/click-101756007-15561550?url=https%3A%2F%2Fwww.jenniferfurniture.com%2Fproducts%2Fsummer-hill-storage-bed%3Fvariant%3D32964398022746%26currency%3DUSD%26utm_medium%3Dproduct_sync%26utm_source%3Dgoogle%26utm_content%3Dsag_organic%26utm_campaign%3Dsag_organic&cjsku=shopify_US_4826263191642_32964398022746">
-            <img src="https://www.lduhtrp.net/image-101756007-15561550?imgurl=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F1101%2F6302%2Fproducts%2Fsummer-hill-storage-bed-grey-beds.jpg%3Fv%3D1664606225">
-        </a>
-        <div class="details">
-            <div class="title">Summer Hill Storage Bed - Grey King Storage Bed - Grey (Product Feed)
-        </div>
-        <div class="description"> Summer Hill Storage Bed - Grey King Storage Bed - Grey (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Sasha A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-15561550?url=https%3A%2F%2Fwww.jenniferfurniture.com%2Fproducts%2Fsummer-hill-storage-bed%3Fvariant%3D32964398022746%26currency%3DUSD%26utm_medium%3Dproduct_sync%26utm_source%3Dgoogle%26utm_content%3Dsag_organic%26utm_campaign%3Dsag_organic&cjsku=shopify_US_4826263191642_32964398022746" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-     
-    <div class="listing">
-        <a href="https://www.dpbolvw.net/click-101756007-15348373?url=https%3A%2F%2Fwww.jenniferfurniture.com%2Fproducts%2Ffoundations-bench%3Fvariant%3D39987499630682%26currency%3DUSD&cjsku=shopify_US_6752242827354_39987499630682">
-            <img src="https://cdn.shopify.com/s/files/1/1101/6302/products/foundations-bench-benches.jpg?v=1661542876">
-        </a>
-        <div class="details">
-            <div class="title">Bernhardt Foundations Bench | (Product Feed)
-        </div>
-        <div class="description"> Bernhardt Foundations Bench | (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Sasha A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-15348373?url=https%3A%2F%2Fwww.jenniferfurniture.com%2Fproducts%2Ffoundations-bench%3Fvariant%3D39987499630682%26currency%3DUSD&cjsku=shopify_US_6752242827354_39987499630682" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.kqzyfj.com/click-101756007-17170356?url=https%3A%2F%2Fgroundluxe.com%2Fproducts%2Ffitted-grounding-sheet%3Fvariant%3D45159177126077&cjsku=Fitted-Queen-Beige">
-            <img src="https://groundluxe.com/cdn/shop/files/Groundluxe_beige_fitted_sheet_packaged_large.png?v=1757434550">
-        </a>
-        <div class="details">
-            <div class="title">GroundLuxe Grounding Sheet (Fitted) Beige / Queen (80 in x 60 in) (Product Feed)
-        </div>
-        <div class="description"> Technology GroundLuxe Grounding Sheet (Fitted) Beige / Queen (80 in x 60 in) (Product Feed)
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Rory A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.kqzyfj.com/click-101756007-17170356?url=https%3A%2F%2Fgroundluxe.com%2Fproducts%2Ffitted-grounding-sheet%3Fvariant%3D45159177126077&cjsku=Fitted-Queen-Beige" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.kqzyfj.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsandisk-ixpand-flash-drive-64-gb%2F%3Fsku%3Dsku2730008&cjsku=SDIX30C-064G-AV6NN">
-            <img src="https://www.ftjcfx.com/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fsandisk-ixpand-flash-drive-64gb-sdix30c-064g-av6nn-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp">
-        </a>
-        <div class="details">
-            <div class="title"> SanDisk iXpand Flash Drive - 64GB | Verizon
-                
-            </div>
-            <div class="description">SanDisk iXpand Flash Drive - 64GB | Verizon
-                
-            </div>
-            <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsandisk-ixpand-flash-drive-64-gb%2F%3Fsku%3Dsku2730008&cjsku=SDIX30C-064G-AV6NN" target="_blank">View Item</a>
-        </div>
-            
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsamsung-galaxy-ring%2F%3Fsku%3Dsku6014999&cjsku=SM-Q506NZDAXAR">
-            <img src="https://www.lduhtrp.net/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fsm-q506nzdaxar-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp">
-        </a>
-        <div class="details">
-            
-        <div class="title">Samsung Galaxy Ring - Size 6 - Titanium Gold | Verizon
-            
-        </div>
-        <div class="description">Samsung Galaxy Ring - Size 6 - Titanium Gold | Verizon
-            
-        </div>
-         <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsamsung-galaxy-ring%2F%3Fsku%3Dsku6014999&cjsku=SM-Q506NZDAXAR" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.kqzyfj.com/click-101756007-15496133?url=https%3A%2F%2Fm.unice.com%2Funprocessed-unice-body-wave-hair-3-bundles-with-lace-closure.html&cjsku=1676">
-            <img src="https://www.lduhtrp.net/image-101756007-15496133?imgurl=https%3A%2F%2Fmedia.unice.com%2Fol%2Fmedia%2F20251030%2F26f9a94ef892e0b0d24a0cb803321d4a.jpg">
-        </a>
-        <div class="details">
-            <div class="title">UNice 3Pcs Remy Hair Body Wave Bundles with Lace Closure
-                
-            </div>
-            <div class="description">UNice 3Pcs Remy Hair Body Wave Bundles with Lace Closure
-                
-            </div>
-             <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.kqzyfj.com/click-101756007-15496133?url=https%3A%2F%2Fm.unice.com%2Funprocessed-unice-body-wave-hair-3-bundles-with-lace-closure.html&cjsku=1676" target="_blank">View Item</a>
-        </div>
-            
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-17299852?url=https%3A%2F%2Ftechforless.com%2Fproducts%2Fcameras_digital-slr-cameras_sony_ilce-6100k_b%3Fvariant%3D46115024863368%26cmp%3Dcj%26utm_source%3Dcommision%252bjunction%26utm_campaign%3Dcommision%252bjunction%26utm_medium%3Daffiliate&cjsku=ILCE-6100K%2FB_C2">
-            <img src="https://static.storeautomator.com/c/JP4BE3/media/92e2511d-f525-439f-b409-aacbf7b012a3.jpeg?v=639167213529713988">
-        </a>
-        <div class="details">
-            
-        <div class="title">Sony ILCE-6100K/B Alpha 6100 Sensor Mirrorless Camera
-            
-        </div>
-        <div class="description">Sony ILCE-6100K/B Alpha 6100 Sensor Mirrorless Camera
-            
-        </div>
-         <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-17299852?url=https%3A%2F%2Ftechforless.com%2Fproducts%2Fcameras_digital-slr-cameras_sony_ilce-6100k_b%3Fvariant%3D46115024863368%26cmp%3Dcj%26utm_source%3Dcommision%252bjunction%26utm_campaign%3Dcommision%252bjunction%26utm_medium%3Daffiliate&cjsku=ILCE-6100K%2FB_C2" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.tkqlhce.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Fford-v8-exhaust-headers-2pcs%3Fvariant%3D50725829050683%26country%3DUS&cjsku=MT-60H2221">
-            <img src="https://cdn.shopify.com/s/files/1/0129/2238/8544/files/1_4877a1dc-a6ee-4a05-bc36-4f0cb8e2bd64.jpg?v=1763111533">
-        </a>
-        <div class="details">
-            
-        <div class="title">Exhaust Headers for 2011-2016 Ford Mustang GT 5.0L V8
-            </div>
-            <div class="description">Exhaust Headers for 2011-2016 Ford Mustang GT 5.0L V8
-                
-            </div>
-            <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Fford-v8-exhaust-headers-2pcs%3Fvariant%3D50725829050683%26country%3DUS&cjsku=MT-60H2221" target="_blank">View Item</a>
-        </div>
-            
-        </div>
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Faudi-volkswagen-wheel-spacers-mt-6030k-1520-12%3Fvariant%3D49503346491707%26country%3DUS&cjsku=MT-6030K-1520-12">
-            <img src="https://cdn.shopify.com/s/files/1/0129/2238/8544/files/Wheel_Spacers-3.0.png?v=1762508059">
-        </a>
-        <div class="details">
-            
-        
-        <div class="title"> Audi Wheel Spacers 15+20mm 5x100/5x112 for A3/A4/S4, A6/S6, A8/S8 - KSP Performance
-            
-        </div>
-        <div class="description"> Audi Wheel Spacers 15+20mm 5x100/5x112 for A3/A4/S4, A6/S6, A8/S8 - KSP Performance
-            
-        </div>
-        <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Faudi-volkswagen-wheel-spacers-mt-6030k-1520-12%3Fvariant%3D49503346491707%26country%3DUS&cjsku=MT-6030K-1520-12" target="_blank">View Item</a>
-        </div>
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fgenesis-homme-bain-de-force-quotidien-shampoo-2-2%2F%3Fattribute_pa_kerastase_size%3Dkerastase_85oz&cjsku=71043254">
-            <img src="https://www.ecosmetics.com/wp-content/uploads/2023/09/3474637077525-1000x1000-1.jpg">
-        </a>
-        <div class="details">
-            
-        <div class="title"> Genesis Homme - Bain de Force Quotidien Shampoo
-            </div>
-            <div class="description"> Genesis Homme - Bain de Force Quotidien Shampoo
-                
-            </div>
-             <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fgenesis-homme-bain-de-force-quotidien-shampoo-2-2%2F%3Fattribute_pa_kerastase_size%3Dkerastase_85oz&cjsku=71043254" target="_blank">View Item</a>
-        </div>
-            
-        </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.dpbolvw.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fsauvage-parfum-3%2F%3Fattribute_pa_christian-dior_size%3Dchristian-dior_68oz&cjsku=51049354">
-            <img src="https://www.tqlkg.com/image-101756007-14096339?imgurl=https%3A%2F%2Fwww.ecosmetics.com%2Fwp-content%2Fuploads%2F2022%2F05%2FChristian-Dior-Sauvage-Parfum-6.8oz-3348901520065.jpg">
-        </a>
-        <div class="details">
-            <div class="title">Sauvage Parfum Spray - 6.8oz
-                </div>
-                <div class="description">Sauvage Parfum Spray - 6.8oz
-                    
-                </div>
-                <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.dpbolvw.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fsauvage-parfum-3%2F%3Fattribute_pa_christian-dior_size%3Dchristian-dior_68oz&cjsku=51049354" target="_blank">View Item</a>
-        </div>
-            </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fcoconut-watermelon-sheet-mask%2F&cjsku=11058012">
-            <img src="https://www.ftjcfx.com/image-101756007-14096339?imgurl=https%3A%2F%2Fwww.ecosmetics.com%2Fwp-content%2Fuploads%2F2023%2F01%2F10181039485-1.jpg">
-        </a>
-        <div class="details">
-            <div class="title"> Coconut Watermelon Sheet Mask
-                
-            </div>
-            <div class="description">Coconut Watermelon Sheet Mask
-                
-            </div>
-             <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fcoconut-watermelon-sheet-mask%2F&cjsku=11058012" target="_blank">View Item</a>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2016-2021-honda-civic-coupe-civic-sedan-civic-hatchback-civic-type-r-unique-black-tpe-all-weather-guard-full-set-liners-p-5365.html&cjsku=EO1001W022">
-            <img src="https://img.yitashop.com/10004/product/original/202502/1E8D953F-E784-F114-974F-5E315A4A0D26.jpg">
-        </a>
-        <div class="details">
-            <div class="title">OEDRO Floor Mats for 2016-2021 Honda Civic Coupe/ Civic Sedan
-                
-            </div>
-            <div class="description">OEDRO Floor Mats for 2016-2021 Honda Civic Coupe/ Civic Sedan
-                
-            </div>
-            <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2016-2021-honda-civic-coupe-civic-sedan-civic-hatchback-civic-type-r-unique-black-tpe-all-weather-guard-full-set-liners-p-5365.html&cjsku=EO1001W022" target="_blank">View Item</a>
-            </div>
-            
-        </div>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2015-2021-ford-mustang-unique-black-tpe-all-weather-guard-full-set-liners-p-5457.html&cjsku=EO1001W058">
-            <img src="https://img.yitashop.com/10004/product/original/202508/229197DA-B456-0804-9D33-146F0EF2401F.jpg">
-        </a>
-        <div class="details">
-            
-        <div class="title">OEDRO Floor Mats for 2015-2026 Ford Mustang
-            
-        </div>
-            <div class="description">OEDRO Floor Mats for 2015-2026 Ford Mustang
-                
-            </div>
-            <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2015-2021-ford-mustang-unique-black-tpe-all-weather-guard-full-set-liners-p-5457.html&cjsku=EO1001W058" target="_blank">View Item</a>
-            </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fschool-supplies%2Fpaint-paint-tools%2Ftempera-paint%2Fcolorations-jumbo-tempera-paint-sticks---6-colors%2Fp%2Fs944047&cjsku=S944047">
-            <img src="https://dmzn2b8hkpq8b.cloudfront.net/images/products/515x515/S944047.jpg">
-        </a>
-        <div class="details">
-            <div class="title">Colorations® Jumbo Tempera Paint Sticks - 6 Colors</div> 
-                <div class="description">Colorations® Jumbo Tempera Paint Sticks - 6 Colors </div>
-                  <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fschool-supplies%2Fpaint-paint-tools%2Ftempera-paint%2Fcolorations-jumbo-tempera-paint-sticks---6-colors%2Fp%2Fs944047&cjsku=S944047" target="_blank">View Item</a>
-            </div>
-        </div>
-        <div class="listing">
-            <a href="https://www.tkqlhce.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fstem-curriculum%2Fstem%2Ftechnology%2Fmedia-production-studio-kit%2Fp%2Fs1277722&cjsku=S1277722">
-                <img src="https://dmzn2b8hkpq8b.cloudfront.net/images/products/515x515/S1277722.jpg">
-            </a>
-            <div class="details">
-                <div class="title">Media Production Studio Kit
-                    
-                </div>
-                <div class="description">Media Production Studio Kit
-                    
-                </div>
- <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fstem-curriculum%2Fstem%2Ftechnology%2Fmedia-production-studio-kit%2Fp%2Fs1277722&cjsku=S1277722" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-        
-        
-        
-        
-        
-        
-        
-    </div>
-    <div class="listing">
-        <a href="https://amzn.to/4uQ59No"></a>
-        <img src="https://i5.walmartimages.com/seo/Pedigree-Complete-Nutrition-Grilled-Steak-Vegetable-Dry-Dog-Food-For-Adult-Dog-18-Lb-Bag_c23e3fc9-892e-48cd-87fb-4c0a92e84430.4a7050e47d46acda03106b2b1e7a320c.jpeg">
-        </a>
-        <div class="details">
-            <div class="title">Pedigree Adult Dry Dog Food, Complete Nutrition, Grilled Steak & Vegetable Flavor, 18 lb. Bag</div>
-            <div class="description">Pedigree Adult Dry Dog Food, Complete Nutrition, Grilled Steak & Vegetable Flavor, 18 lb. Bag</div>
-            
-                                  <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4uQ59No" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-            
-        </div>
-        
-            
-        </div>
-            
-            
-            
-            
-            
-            
-            
-        </div>
-        
-        
-        
-        
-        
-    </div>
-    
-    <div class="listing">
-        <a href="https://amzn.to/4vvba21"></a>
-        <img src="
-        https://m.media-amazon.com/images/I/61CEwh+UVuL.jpg">
-        </a>
-        <div class="details">
-            
-            <div class="title">2026 Panini FIFA World Cup Sticker Box – 25 Sticker Packs – Includes Amazon Parallel Inserts – Official Tournament Collection</div>
-            <div class="description">2026 Panini FIFA World Cup Sticker Box – 25 Sticker Packs – Includes Amazon Parallel Inserts – Official Tournament Collection</div>
-            
-                                  <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4vvba21" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-            
-        </div>
-        
-            
-        </div>
-            
-            
-        </div>
-        
-        
-        
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://amzn.to/4oa5Gr4">
-            
-        </a>
-        <img src="https://www.iheartkroger.com/wp-content/uploads/2024/04/mottsfruitsnacks.jpg">
-        </a>
-        <div class="details">
-            
-            <div class="title">Mott's Assorted Fruit Snacks Family Pack, Gluten Free Gummies, Made with Fruit & Veggie Juice, Good Source of Vitamin C, Gelatin Free, 40 Count Individual Pouches, 32 oz
-</div>
-            <div class="description">Mott's Assorted Fruit Snacks Family Pack, Gluten Free Gummies, Made with Fruit Juice
-</div>
-                                  <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4oa5Gr4" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-            
-        </div>
-        
-            
-        </div>
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://amzn.to/4eks6Co"
-        </a>
-        <img src="https://i.imghippo.com/files/qnB1728BNU.jpg">
-        </a>
-         <div class="details">
-            <div class="title">Cuisinart 17-Stainless Steel Cookware set , Chef</div>
-            <div class="description">Cuisinart 17-Piece Stainless Steel Cookware Set, Chef's Classic Steel Collection with Pure Aluminum Core for Quick and Even Heat, Cool Grip Handles, Dishwasher Safe, 77-17N</div>
-                                       <div class="employee"><strong>Employee:</strong> Rick W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4eks6Co" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-            
-        </div>
-        
-        
-        
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://amzn.to/3QfL9Vm"
-        >
-        </a>
-        <img src="data:image/jpeg;base64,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">
-        </a>
-        <div class="details">
-            <div class="title">APPLE authentic MacBook A18 Chip 2026</div>
-            <div class="description">Apple product macbook with a18 chip 2026 </div>
-                                                <div class="employee"><strong>Employee:</strong> Bill W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/3QfL9Vm" target="_blank">View Item</a>
-            </div>
-            </div>
-        </div>
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-            <a href="https://amzn.to/4dL7Jy5"
-            >
-        </a>
-        <img src="https://i5.walmartimages.com/asr/cfe28bb7-bdca-4c12-8c9d-4d9719404d99.294dda61df0d1dfb09618b2850e5cf28.jpeg">
-        </a>
-    
-        <div class="details">
-                    
-                    <div class="title">Degree Men UltraClear Antipespirant Deodorant 2.7 0.z</div>
-                    <div class="description">Degree Men UltraClear Antipespirant Deodorant 2.7 0.z </div>
-                                    <div class="employee"><strong>Employee:</strong> Bill W.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/49BkTva" target="_blank">View Item</a>
-            </div>
-            </div>
-                    
-                    
-                </div>
-            </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-            <div class="listing">
-                <a href="https://www.tkqlhce.com/click-101756007-13680647?url=https%3A%2F%2Fwww.catholiccompany.com%2Fst-michael-insulated-tumbler-i133886%3Fsku%3D9720061%26amp%3Butm_source%3Dcj%26amp%3Butm_medium%3Daffiliate&cjsku=9720061"
-                >
-                    
-                </a>
-                <img src="http://static.trinityroad.com/prod/500/9720061.jpg">
-                
-            
-                </a>
-                <div class="details">
-                    
-                    <div class="title">Trinity Road Christian Church Website S.t Micheal Tubmler 12. z</div>
-                    <div class="description">St. Michael , Tumbler Gift Set </div>
-                                    <div class="employee"><strong>Employee:</strong> Amy D.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-13680647?url=https%3A%2F%2Fwww.catholiccompany.com%2Fst-michael-insulated-tumbler-i133886%3Fsku%3D9720061%26amp%3Butm_source%3Dcj%26amp%3Butm_medium%3Daffiliate&cjsku=9720061" target="_blank">View Item</a>
-            </div>
-            </div>
-                    
-                    
-                </div>
-            </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-        <div class="listing">
-            <a href="https://www.kqzyfj.com/click-101756007-17099898?url=https%3A%2F%2Fwww.tiktok.com%2Fview%2Fproduct%2F1729469823856513248%3Fchain_key%3D%257B%2522t%2522%253A1%252C%2522k%2522%253A%2522000000000000000007528530745545525006%2522%252C%2522sc%2522%253A%2522OPEN_API%2522%257D%26scene%3Dpdp%26utm_source%3Dopen_api%26trackParams%3D%257B%2522enter_from_info%2522%253A%2522product_share_outside%2522%252C%2522source_page_type%2522%253A%2522product_share%2522%252C%2522enable_shop_tab_popup%2522%253A1%257D%26share_app_id%3D1233&cjsku=1729469823856513248"
-            >
-                <img src="https://p16-oec-general-useast5.ttcdn-us.com/tos-useast5-i-omjb5zjo8w-tx/8339fe7efb2d402c99b146275b7f379e~tplv-fhlh96nyum-origin-jpeg.jpeg?dr=12178&from=520841845&idc=useast5&ps=933b5bde&shcp=b3125ac7&shp=1f0b6a75&t=555f072d" width ="300" heigh="250" alt="">
-                
-            </a>
-            <div class="details">
-                
-                
-            <div class="title"> (US AVAILABLE) AKEYDIY Heat Press Machine  Swing Away Heat Press,Tumbler Press Machine"</div>
-             <div class="description">Heat press machine swing awat heat press , tumbler press machine </div>
-                <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> JaeShawn D.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.kqzyfj.com/click-101756007-17099898?url=https%3A%2F%2Fwww.tiktok.com%2Fview%2Fproduct%2F1729469823856513248%3Fchain_key%3D%257B%2522t%2522%253A1%252C%2522k%2522%253A%2522000000000000000007528530745545525006%2522%252C%2522sc%2522%253A%2522OPEN_API%2522%257D%26scene%3Dpdp%26utm_source%3Dopen_api%26trackParams%3D%257B%2522enter_from_info%2522%253A%2522product_share_outside%2522%252C%2522source_page_type%2522%253A%2522product_share%2522%252C%2522enable_shop_tab_popup%2522%253A1%257D%26share_app_id%3D1233&cjsku=1729469823856513248" target="_blank">View Item</a>
-            </div>
-            </div>
-            
-            
-        </div>
-            
-            
-            
-        </div>
-     
-     
           
-            
-            
+          
         </div>
-     
-     
-     
-     
-     
-     
-     
-     
+        <!-- ADD MORE PARTNER LOGOS HERE by copying the .header-partner block above. -->
+      </div>
+    </div>
+  </section>
 
-            <div class="listing">
-            <a href="https://www.tkqlhce.com/click-101756007-15706338?url=https%3A%2F%2Fwww.botanicchoice.com%2FEssential-Fatty-Acids%2FSuper-Fish-Oil-90-softgels.axd%3Fsrc%3DAFFILIATEEG&cjsku=1637"
-            >
-                <img src="https://www.botanicchoice.com/images/marketplace-images/703308930023/703308930023-1.jpg" alt="">
-            </a>
-            <div class="details">
-                <div class="title">Botanic Choice Super Choice Fish Oil - 90 Soft gels</div>
-                <div class="description">Super Fish Oil - 90 Softgels (Product Feed)</div>
-                <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Simon D.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-15706338?url=https%3A%2F%2Fwww.botanicchoice.com%2FEssential-Fatty-Acids%2FSuper-Fish-Oil-90-softgels.axd%3Fsrc%3DAFFILIATEEG&cjsku=1637" target="_blank">View Item</a>
-            </div>
-            </div>
-            
-            
-        </div>
-    
-    
-    
-    
-        <div class="listing">
-            <a href="https://www.tkqlhce.com/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Fhome-decor%2Fwall-mirrors%2Felegant-lighting-naomi-wall-mirrors-mr7f3642vb%2F3004823.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DHome-Decor-Wall-Mirrors%26utm_term%3D4389629&cjsku=3004823"
-            >
-                <img src="https://media.lightingnewyork.com/vendors/elg/zoom/mr7f3642vb_0.jpg" alt="">
-            </a>
-            <div class="details">
-                <div class="title">Lightning NewYork Naomi 42 X 36 inch Vintage Bronze Mirror</div>
-                <div class="description">Elegant Lighting MR7F3642VB Naomi 42 X 36 inch Vintage Bronze Mirror (Product Feed)</div>
-                <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Sebastian D.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Fhome-decor%2Fwall-mirrors%2Felegant-lighting-naomi-wall-mirrors-mr7f3642vb%2F3004823.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DHome-Decor-Wall-Mirrors%26utm_term%3D4389629&cjsku=3004823" target="_blank">View Item</a>
-            </div>
-            </div>
-            
-            
-        </div>
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.anrdoezrs.net/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Ffurniture%2Fvanities%2Felegant-lighting-americana-vanities-vf15060nw%2F2379957.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DFurniture-Vanities%26utm_term%3D4175308&cjsku=2379957"
-        >
-            <img src="https://media.lightingnewyork.com/vendors/elg/zoom/vf15060nw.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Lighting NewYork Americana 60x21 Natural Wood Vanity Sink Set</div>
-            <div class="description">Elegant Lighting VF15060NW Americana 60 X 21.5 X 35 inch Natural Wood Vanity Sink Set (Product Feed)</div>
-             <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Riley A.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.anrdoezrs.net/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Ffurniture%2Fvanities%2Felegant-lighting-americana-vanities-vf15060nw%2F2379957.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DFurniture-Vanities%26utm_term%3D4175308&cjsku=2379957" target="_blank">View Item</a>
-            </div>
-        </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fmont-blanc-emblem-for-men%2F%3Fattribute_pa_size%3Deau-de-toilette-spray-3-4-oz%26wmc-currency%3DUSD&cjsku=FS36371ga"
-        >
-            <img src="https://www.fragranceshop.com/wp-content/uploads/2024/06/FS36371.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Mont Blanc Emblem Cologne for Men </div>
-            <div class="description">Mont Blanc Emblem Cologne for Men - Eau de Toilette Spray 3.4 oz (Product Feed)</div>
-             <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Bill F.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fmont-blanc-emblem-for-men%2F%3Fattribute_pa_size%3Deau-de-toilette-spray-3-4-oz%26wmc-currency%3DUSD&cjsku=FS36371ga" target="_blank">View Item</a>
-            </div>
-            
-        </div>
-        
-        
-        
-        
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.tkqlhce.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fcreed-fleurs-de-gardenia-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-splash-8-4-oz%26wmc-currency%3DUSD&cjsku=FS89751ga"
-        >
-            <img src="https://www.fragranceshop.com/wp-content/uploads/2024/06/fs89751.jpg"alt="">
-        </a>
-        <div class="details">
-            <div class="title">Creed Fleurs De Gardenia Perfume for Women</div>
-            <div class="description">Creed Fleurs De Gardenia Perfume for Women - Eau de Parfum Splash 8.4 oz (Product Feed)</div>
-             <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Sara O.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fcreed-fleurs-de-gardenia-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-splash-8-4-oz%26wmc-currency%3DUSD&cjsku=FS89751ga" target="_blank">View Item</a>
-            </div>
-            
-            
-            
-            
-        </div>
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2F2021-porsche-911-turbo-s-with-sportdesign-package-20-viola-purple-metallic-with-silver-stripes-limited-edition-to-504-pieces-worldwide-1-18-diecast-model-car-by-minichamps%2F%3Fsite%3Dgoogle_base&cjsku=155069174"
-        >
-            <img src="http://www.diecastmodelswholesale.com/product_images/z/401/155069174-BOX__87149.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Diecast 2021 Porsche 911 with sport design package racing stripes</div>
-            <div class="description">2021 Porsche 911 Turbo S with SportDesign Package 20 Viola Purple Metallic with Silver Stripes Limited Edition to 504 pieces Worldwide 1/18 Diecast M (Product Feed)</div>
-             <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Jerry L.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2F2021-porsche-911-turbo-s-with-sportdesign-package-20-viola-purple-metallic-with-silver-stripes-limited-edition-to-504-pieces-worldwide-1-18-diecast-model-car-by-minichamps%2F%3Fsite%3Dgoogle_base&cjsku=155069174" target="_blank">View Item</a>
-            </div>
-            
-        </div>
-        
-        
-        
-    </div>
-    
-    
-    
-    
-    
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2Fkomatsu-hd605-off-highway-dump-truck-the-experts-line-1-50-diecast-model-by-universal-hobbies%2F%3Fsite%3Dgoogle_base&cjsku=UH8009"
-        >
-            <img src="http://www.diecastmodelswholesale.com/product_images/e/004/UH8009_-_6__16677.jpg"alt="">
-        </a>
-        <div class="details">
-            <div class="title">Diecast Komatsu High Dump Truck Collectible</div>
-            <div class="description">Komatsu HD605 Off-Highway Dump Truck "The Experts Line" 1/50 Diecast Model by Universal Hobbies (Product)</div>
-            <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Troy I.(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2Fkomatsu-hd605-off-highway-dump-truck-the-experts-line-1-50-diecast-model-by-universal-hobbies%2F%3Fsite%3Dgoogle_base&cjsku=UH8009" target="_blank">View Item</a>
-            </div>
-        </div>
-        
-        
-    </div>
-    
-    <div class="listing">
-        <a href="https://www.tkqlhce.com/click-101756007-11276674"
-        >
-            <img src="https://www.tqlkg.com/image-101756007-11272760" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Handmade Artisan Jewelry by SilverRushStyle</div>
-            <div class="description"> Emerald,crystal jewerly & free gift with purchase over $200.</div>
-             <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Annie T(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.tkqlhce.com/click-101756007-11276674" target="_blank">View Item</a>
-            </div>
-            
-        </div>
-    
-        
-    </div>
-    
-    <div class="listing">
-        <a href="https://www.jdoqocy.com/click-101756007-12371079" target="_blank">
-            <img src="https://www.ftjcfx.com/image-101756007-12371079"alt=""> 
-        </a>
-        <div class="details">
-            <div class="title">Rusell Stover Chocolates , get 20% off"</div>
-                <div class="description">Sign up for email with rusell stover chocolates and get 20% off your first order.</div>
-                <div class="meta">Condition : New | Shipping Available</div>
-                <div class="employee"><strong>Employee:</strong> Adam B(Blogger)</div>
-                <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://www.jdoqocy.com/click-101756007-12371079" target="_blank">View Item</a>
-            </div>
-            
-        </div>
-        
-        
-        
-        
-        
-    </div>
-    
-    
-    
-    
-   
-    </div>
+  <main>
+    <section id="product-grid" class="product-grid" aria-label="Marketplace products">
+      <!-- Billboard #1 is inserted here automatically. A new billboard follows every six products. -->
+    </section>
+  </main>
 
-    <!-- ITEM 2 -->
-    <div class="listing">
-        <a href="https://amzn.to/4tYSIxp" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/81cQvmU9+BL._SL1500_.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Gerber Brand Baby Food Pouches 12+ Months</div>
-            <div class="description">Assorted fruit pouches Gerber brand for 12 month toddler.</div>
-            <div class="meta">Condition: New | Shipping Available</div>
-            <div class="employee"><strong>Employee Reviewer:</strong> Justin C (Blog Writer)</div>
-            <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4tYSIxp" target="_blank">View Item</a>
-        </div>
-    </div>
+  <p class="disclosure">Real Products. Redirected to another site will happen during purchase.</p>
 
-    <!-- ITEM 3 -->
-    <div class="listing">
-        <a href="https://amzn.to/4dRsiaS" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/71oK9ZuvT4L._AC_SL1500_.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Nuwave Duet Air Fryer</div>
-            <div class="description">Pressure cooker and grill combo air fryer.</div>
-            <div class="meta">Condition: New | Shipping Available</div>
-            <div class="employee"><strong>Employee Reviewer:</strong> Kyle (Blog Creator)</div>
-            <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4dRsiaS" target="_blank">View Item</a>
-        </div>
-    </div>
+  <!-- MAILERLITE PLACEHOLDER: account ID 2362560. Paste your original MailerLite embed code here later. -->
+ 
 
-    <!-- ITEM 4 -->
-    <div class="listing">
-        
-        <a href="https://amzn.to/4fx2VxN" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/913d37i5+yL._AC_SL1500_.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Travelers Club 6 Piece Luggage Set</div>
-            <div class="description">Heavy duty traveling gear with multiple suitcase sizes included.</div>
-            <div class="meta">Condition: New | Shipping Available</div>
-            <div class="employee"><strong>Employee Reviewer:</strong> Vanessa (Blog Reviewer)</div>
-            <div class="rating">★★★★☆ (positive feedback)</div>
-            <a class="buy" href="https://amzn.to/4fx2VxN" target="_blank">View Item</a>
-        </div>
-    </div>
+  <footer class="site-footer">
+    <p><strong>Signature &amp; Letters Blog Marketplace</strong></p>
+    <p>Thank you for visiting and supporting our featured partners.</p>
+  </footer>
 
-    <!-- ITEM 5 -->
-    <div class="listing">
-        <a href="https://amzn.to/3RE2Myq" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/71p-47sRv9L._AC_SL1500_.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">Pokemon Cards Bundle</div>
-            <div class="description">Affordable collector pack for fans and traders.</div>
-            <div class="meta">Condition: Used / Like New | Limited Stock</div>
-            <div class="employee"><strong>Employee Reviewer:</strong> Jake</div>
-            <div class="rating">★★★★☆ (trusted feedback)</div>
-            <a class="buy" href="https://amzn.to/3RE2Myq" target="_blank">View Item</a>
-        </div>
-    </div>
+  <script>
+    /* ================================================================
+       DIGITAL BILLBOARD EDITOR
+       - Each numbered billboard rotates independently every 5 seconds.
+       - Edit the image, title, message and link fields to change an ad.
+       - Leave image as "" to use the built-in green/gold billboard background.
+       - Add a new number (6, 7, 8...) to create more billboard positions.
+       ================================================================ */
+    const billboardAds = {
+      1: [
+        { image: "https://i.postimg.cc/FHBFNJDY/Signature-Blog-Store-(4).jpg", title: "Welcome to Signature & Letters", message: "Discover featured finds, gifts and special offers.", link: "#product-grid" },
+        { image: "", title: "Shop the Marketplace", message: "Explore the latest featured products below.", link: "#product-grid" }
+      ],
+      2: [
+        { image: "https://i.postimg.cc/wxyfwHQ9/Signature-Blog-Store-(3).jpg", title: "Featured Finds & Great Discoveries", message: "Explore the next collection of marketplace favorites.", link: "#product-grid" },
+        { image: "", title: "A New Favorite Awaits", message: "Browse the products selected for you.", link: "#product-grid" }
+      ],
+      3: [
+        { image: "https://i.postimg.cc/yN4pqRfT/Signature-Blog-Store-(1).jpg", title: "More Finds to Explore", message: "Keep browsing our featured marketplace picks.", link: "#product-grid" },
+        { image: "", title: "Shop Something Special", message: "Discover another collection of featured products.", link: "#product-grid" }
+      ],
+      4: [
+        { image: "https://i.postimg.cc/yN4pqRfT/Signature-Blog-Store-(1).jpg", title: "The Marketplace Continues", message: "More featured products and partner offers below.", link: "#product-grid" },
+        { image: "", title: "Discover More Favorites", message: "Find something special in the next collection.", link: "#product-grid" }
+      ],
+      5: [
+        { image: "https://i.postimg.cc/wxyfwHQ9/Signature-Blog-Store-(3).jpg", title: "Your Next Great Find", message: "Explore more Signature & Letters favorites.", link: "#product-grid" },
+        { image: "", title: "Featured for You", message: "Browse more products and special picks.", link: "#product-grid" }
+      ],
+      6: [
+        { image: "https://i.postimg.cc/wxyfwHQ9/Signature-Blog-Store-(3).jpg", title: "More Marketplace Favorites", message: "Continue browsing our featured selections.", link: "#product-grid" },
+        { image: "", title: "Find Something Wonderful", message: "Your next favorite could be just below.", link: "#product-grid" }
+      ],
+      7: [
+        { image: "https://i.postimg.cc/FHBFNJDY/Signature-Blog-Store-(4).jpg", title: "Thanks for Shopping With Us", message: "Take a look at the final featured items.", link: "#product-grid" },
+        { image: "", title: "Signature & Letters", message: "Thoughtful finds and special discoveries.", link: "#product-grid" }
+      ]
+    };
 
-    <!-- ITEM 6 -->
-    <div class="listing">
-        <a href="https://link.amazon/B02H5DzUW" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/21d6MWY1LCL._SX342_SY445_QL70_FMwebp_.jpg" alt="">
-        </a>
-        <div class="details">
-            <div class="title">PlayStation 5 Console</div>
-            <div class="description">Next-gen gaming system with ultra realistic graphics.</div>
-            <div class="meta">Condition: New | Fast Shipping</div>
-            <div class="employee"><strong>Employee Reviewer:</strong> Gabriel</div>
-            <div class="rating">★★★★★ (top rated)</div>
-            <a class="buy" href="https://link.amazon/B02H5DzUW" target="_blank">View Item</a>
-        </div>
-    </div>
+    const products = [
+        {
+    "title": "Apple iPhone Duo 2TB in Night Sky",
+    "image": "https://ss7.vzw.com/is/image/VerizonWireless/apple-iphone-duo-night-sky",
+    "url": "https://www.kqzyfj.com/click-101756007-16990770?url=https%3A%2F%2Fwww.verizon.com%2Fsmartphones%2Fapple-iphone-duo%2F%3Fsku%3Dsku6053333%26edgeTerm%3D36&cjsku=MK1R4LL%2FA",
+    "employee": "Pablo A."
+  },
+         {
+    "title": "Apple Lightning to USB Cable ",
+    "image": "https://ss7.vzw.com/is/image/VerizonWireless/lightning-to-usb-cable2m-zml-md819zm?wid=930&hei=930&fmt=webp",
+    "url": "https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fapple-lightning-to-usb-cable-2-meter%2F%3Fsku%3Dsku1720093&cjsku=MD819AM%2FA",
+    "employee": "Peter A."
+  },
+                        {
+    "title": "South Park: SNOW DAY!",
+    "image": "https://cms.gameflycdn.com/proxy/gf/boxart/640w/5040910.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-13687258?url=https%3A%2F%2Fwww.gamefly.com%2Fgame%2Fsouth-park-snow-day%2F5040910&cjsku=401905",
+    "employee": "Mario G."
+  },
+                {
+    "title": "M&M'S x NFL gift jar",
+    "image": "https://cdn.media.amplience.net/i/marsmmsprod/ct2425_img_01_4010250500",
+    "url": "https://www.anrdoezrs.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fpre-designed-mms%2Fmms-x-nfl-gift-jar%2Fct2425-p.html%3Fcolor%3Dsaints&cjsku=4010250500",
+    "employee": "Mike G."
+  },
+        {
+    "title": "M&M's Character mug",
+    "image": "https://cdn.media.amplience.net/i/marsmmsprod/ct2305_img_01_2000896322",
+    "url": "https://www.jdoqocy.com/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fhome-goods%2Fcharacter-mug%2Fct2305-p.html%3Fcolor%3Dbrown&cjsku=2000896322",
+    "employee": "Mike G."
+  },
+  {
+    "title": "QAPL UltraGrid Coyote Brown Concealment Bag Only",
+    "image": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/SummitLcoyotebrown1.jpg?v=1772844012",
+    "url": "https://www.dpbolvw.net/click-101756007-17326004?url=https%3A%2F%2F945industries.com%2Fproducts%2Fqapl-ultragrid%E2%84%A2-coyote-brown-concealment-bag-only%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45803713003706&cjsku=BAG-SUMMIT-L-COYOTE-BROWN-3713003706",
+    "employee": "Micheal G."
+  },
+  {
+    "title": "DREAM PAIRS Silky Pointed Toe Bow Stiletto Heel Pumps",
+    "image": "https://s3.us-east-2.amazonaws.com/cdnimg.miraclemilesit.cn/dreampairshoes/product/product/2023-03-20/8124/02%3A28--BLACK-1.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-15454440?url=https%3A%2F%2Fwww.dreampairs.com%2Fproducts%2Fwomens-pointed-toe-stiletto-heels-with-bows-sdpu2322w%3Fcolor%3D1874&cjsku=D225-FA1PU1Y143-AA02WJ-316553603631",
+    "employee": "Michelle S."
+  },
+  {
+    "title": "Men's Classic Pearl Snap Shirt | Snaps Clothing",
+    "image": "https://cdn.shopify.com/s/files/1/0602/0530/1928/files/Untitleddesign_26.png?v=1685670114",
+    "url": "https://www.jdoqocy.com/click-101756007-15750239?url=https%3A%2F%2Fsnapsclothing.com%2Fproducts%2Fthe-rambler-nomad-long-sleeve-1%3Fvariant%3D43812910629032%26currency%3DUSD%26utm_medium%3Dproduct_sync%26utm_source%3Dgoogle%26utm_content%3Dsag_organic%26utm_campaign%3Dsag_organic&cjsku=shopify_US_7842940092584_43812910629032",
+    "employee": "Micheal G."
+  },
+  {
+    "title": "Motorola razr 128GB in Pantone Hematite",
+    "image": "https://www.tqlkg.com/image-101756007-16990770?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fmotorola-razr-2026-pantone-hematite-motxt2657v1",
+    "url": "https://www.jdoqocy.com/click-101756007-16990770?url=https%3A%2F%2Fwww.verizon.com%2Fsmartphones%2Fmotorola-razr-2026%2F%3Fsku%3Dsku6048181%26edgeTerm%3D36&cjsku=MOTXT2657V1",
+    "employee": ""
+  },
+  {
+    "title": "Turtle Beach Stealth 600 Wireless Gen 3 Gaming Headset",
+    "image": "https://www.lduhtrp.net/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Ftbs-3102-15-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp",
+    "url": "https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fturtle-beach-stealth-600-wireless-gen-3-gaming-headset-for-ps-xbox-series-x%7Cs-switch-pc%2F%3Fsku%3Dsku6018638&cjsku=TBS-3102-15",
+    "employee": "Troy F."
+  },
+  {
+    "title": "Tom Ford Velvet Orchid for Women",
+    "image": "https://www.fragranceshop.com/wp-content/uploads/2025/04/fst103.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Ftom-ford-velvet-orchid-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-1-0-oz%26wmc-currency%3DUSD&cjsku=FST103ga",
+    "employee": "Jazmond I."
+  },
+  {
+    "title": "Jimmy Choo Fever Perfume for Women",
+    "image": "https://www.fragranceshop.com/wp-content/uploads/2024/06/fs89911.jpg",
+    "url": "https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fjimmy-choo-fever-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-spray-3-3-oz%26wmc-currency%3DUSD&cjsku=FS89911ga",
+    "employee": "Jessica M."
+  },
+  {
+    "title": "Kim Kardashian Gold Perfume for Women",
+    "image": "https://www.fragranceshop.com/wp-content/uploads/2024/06/perfume_oil-289_1.jpg",
+    "url": "https://www.dpbolvw.net/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fkim-kardashian-gold-for-women%2F%3Fattribute_pa_size%3Dtype-perfume-oil-1-3-oz-roll-on%26wmc-currency%3DUSD&cjsku=FL389ga",
+    "employee": "Tiffany A."
+  },
+  {
+    "title": "Vampire Hunter D 2: Raiser of Gales | Graphic Audio",
+    "image": "https://www.awltovhc.com/image-101756007-14571050?imgurl=https%3A%2F%2Fwww.graphicaudio.net%2Fmedia%2Fcatalog%2Fproduct%2F9%2F7%2F9781685085339.jpg",
+    "url": "https://www.dpbolvw.net/click-101756007-14571050?url=https%3A%2F%2Fwww.graphicaudio.net%2Fvampire-hunter-d-volume-2-raiser-of-gales.html&cjsku=VAMPIREHUNTERD02",
+    "employee": "Josh A."
+  },
+ 
+  {
+    "title": "M&M's Candy Dispenser with Custom Packaging",
+    "image": "https://www.ftjcfx.com/image-101756007-15872736?imgurl=https%3A%2F%2Fcdn.graphics.amplience.net%2Fv1%2Fmedia%2Fgraphics%2Fi%2Fmarsmmsprod%2Fct1202_img_01_701130-J3134",
+    "url": "https://www.dpbolvw.net/click-101756007-15872736?url=https%3A%2F%2Fwww.mms.com%2Fen-us%2Fgifts%2Fcandy-dispenser-customized%2Fct1202-p.html&cjsku=701130-J3134",
+    "employee": "Ashly A."
+  },
+  {
+    "title": "Odenson Beard Shaper",
+    "image": "https://odenson.com/cdn/shop/files/beard_shaper.webp?v=1767037465&width=600",
+    "url": "https://www.dpbolvw.net/click-101756007-17125894?url=https%3A%2F%2Fodenson.com%2Fbeard-shaper&cjsku=US-0-EN-71",
+    "employee": "Seth A."
+  },
+ 
+  {
+    "title": "Bernhardt Foundations Bench",
+    "image": "https://cdn.shopify.com/s/files/1/1101/6302/products/foundations-bench-benches.jpg?v=1661542876",
+    "url": "https://www.dpbolvw.net/click-101756007-15348373?url=https%3A%2F%2Fwww.jenniferfurniture.com%2Fproducts%2Ffoundations-bench%3Fvariant%3D39987499630682%26currency%3DUSD&cjsku=shopify_US_6752242827354_39987499630682",
+    "employee": "Sasha A."
+  },
+  {
+    "title": "GroundLuxe Grounding Sheet (Fitted) Beige / Queen",
+    "image": "https://groundluxe.com/cdn/shop/files/Groundluxe_beige_fitted_sheet_packaged_large.png?v=1757434550",
+    "url": "https://www.kqzyfj.com/click-101756007-17170356?url=https%3A%2F%2Fgroundluxe.com%2Fproducts%2Ffitted-grounding-sheet%3Fvariant%3D45159177126077&cjsku=Fitted-Queen-Beige",
+    "employee": "Rory A."
+  },
+  {
+    "title": "SanDisk iXpand Flash Drive 64GB",
+    "image": "https://www.ftjcfx.com/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fsandisk-ixpand-flash-drive-64gb-sdix30c-064g-av6nn-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp",
+    "url": "https://www.tkqlhce.com/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsandisk-ixpand-flash-drive-64-gb%2F%3Fsku%3Dsku2730008&cjsku=SDIX30C-064G-AV6NN",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Samsung Galaxy Ring Size 6 Titanium Gold",
+    "image": "https://www.lduhtrp.net/image-101756007-16990772?imgurl=https%3A%2F%2Fss7.vzw.com%2Fis%2Fimage%2FVerizonWireless%2Fsm-q506nzdaxar-iset%3Fwid%3D930%26hei%3D930%26fmt%3Dwebp",
+    "url": "https://www.anrdoezrs.net/click-101756007-16990772?url=https%3A%2F%2Fwww.verizon.com%2Fproducts%2Fsamsung-galaxy-ring%2F%3Fsku%3Dsku6014999&cjsku=SM-Q506NZDAXAR",
+    "employee": "Rick W."
+  },
+  {
+    "title": "UNice 3Pcs Remy Hair Body Wave Bundles with Lace Closure",
+    "image": "https://www.lduhtrp.net/image-101756007-15496133?imgurl=https%3A%2F%2Fmedia.unice.com%2Fol%2Fmedia%2F20251030%2F26f9a94ef892e0b0d24a0cb803321d4a.jpg",
+    "url": "https://www.kqzyfj.com/click-101756007-15496133?url=https%3A%2F%2Fm.unice.com%2Funprocessed-unice-body-wave-hair-3-bundles-with-lace-closure.html&cjsku=1676",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Sony ILCE-6100K/B Alpha 6100 Mirrorless Camera",
+    "image": "https://static.storeautomator.com/c/JP4BE3/media/92e2511d-f525-439f-b409-aacbf7b012a3.jpeg?v=639167213529713988",
+    "url": "https://www.anrdoezrs.net/click-101756007-17299852?url=https%3A%2F%2Ftechforless.com%2Fproducts%2Fcameras_digital-slr-cameras_sony_ilce-6100k_b%3Fvariant%3D46115024863368%26cmp%3Dcj%26utm_source%3Dcommision%252bjunction%26utm_campaign%3Dcommision%252bjunction%26utm_medium%3Daffiliate&cjsku=ILCE-6100K%2FB_C2",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Exhaust Headers for 2011-2016 Ford Mustang GT 5.0L V8",
+    "image": "https://cdn.shopify.com/s/files/1/0129/2238/8544/files/1_4877a1dc-a6ee-4a05-bc36-4f0cb8e2bd64.jpg?v=1763111533",
+    "url": "https://www.tkqlhce.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Fford-v8-exhaust-headers-2pcs%3Fvariant%3D50725829050683%26country%3DUS&cjsku=MT-60H2221",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Audi Wheel Spacers",
+    "image": "https://cdn.shopify.com/s/files/1/0129/2238/8544/files/Wheel_Spacers-3.0.png?v=1762508059",
+    "url": "https://www.jdoqocy.com/click-101756007-17186874?url=https%3A%2F%2Fwww.kspmotor.com%2Fproducts%2Faudi-volkswagen-wheel-spacers-mt-6030k-1520-12%3Fvariant%3D49503346491707%26country%3DUS&cjsku=MT-6030K-1520-12",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Genesis Homme Bain de Force Quotidien Shampoo",
+    "image": "https://www.ecosmetics.com/wp-content/uploads/2023/09/3474637077525-1000x1000-1.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fgenesis-homme-bain-de-force-quotidien-shampoo-2-2%2F%3Fattribute_pa_kerastase_size%3Dkerastase_85oz&cjsku=71043254",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Sauvage Parfum Spray 6.8oz",
+    "image": "https://www.tqlkg.com/image-101756007-14096339?imgurl=https%3A%2F%2Fwww.ecosmetics.com%2Fwp-content%2Fuploads%2F2022%2F05%2FChristian-Dior-Sauvage-Parfum-6.8oz-3348901520065.jpg",
+    "url": "https://www.dpbolvw.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fsauvage-parfum-3%2F%3Fattribute_pa_christian-dior_size%3Dchristian-dior_68oz&cjsku=51049354",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Coconut Watermelon Sheet Mask",
+    "image": "https://www.ftjcfx.com/image-101756007-14096339?imgurl=https%3A%2F%2Fwww.ecosmetics.com%2Fwp-content%2Fuploads%2F2023%2F01%2F10181039485-1.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-14096339?url=https%3A%2F%2Fwww.ecosmetics.com%2Fproduct%2Fcoconut-watermelon-sheet-mask%2F&cjsku=11058012",
+    "employee": "Rick W."
+  },
+  {
+    "title": "OEDRO Floor Mats 2016-2021 Honda Civic",
+    "image": "https://img.yitashop.com/10004/product/original/202502/1E8D953F-E784-F114-974F-5E315A4A0D26.jpg",
+    "url": "https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2016-2021-honda-civic-coupe-civic-sedan-civic-hatchback-civic-type-r-unique-black-tpe-all-weather-guard-full-set-liners-p-5365.html&cjsku=EO1001W022",
+    "employee": "Rick W."
+  },
+  {
+    "title": "OEDRO Floor Mats for 2015-2026 Ford Mustang",
+    "image": "https://img.yitashop.com/10004/product/original/202508/229197DA-B456-0804-9D33-146F0EF2401F.jpg",
+    "url": "https://www.jdoqocy.com/click-101756007-17047386?url=https%3A%2F%2Fwww.oedro.com%2Fproducts%2Ffloor-mats-for-2015-2021-ford-mustang-unique-black-tpe-all-weather-guard-full-set-liners-p-5457.html&cjsku=EO1001W058",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Colorations Jumbo Tempera Paint Sticks - 6 Colors",
+    "image": "https://dmzn2b8hkpq8b.cloudfront.net/images/products/515x515/S944047.jpg",
+    "url": "https://www.jdoqocy.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fschool-supplies%2Fpaint-paint-tools%2Ftempera-paint%2Fcolorations-jumbo-tempera-paint-sticks---6-colors%2Fp%2Fs944047&cjsku=S944047",
+    "employee": "Rick W."
+  },
+  {
+    "title": "Media Production Studio Kit",
+    "image": "https://dmzn2b8hkpq8b.cloudfront.net/images/products/515x515/S1277722.jpg",
+    "url": "https://www.tkqlhce.com/click-101756007-13708142?url=https%3A%2F%2Fwww.discountschoolsupply.com%2Fstem-curriculum%2Fstem%2Ftechnology%2Fmedia-production-studio-kit%2Fp%2Fs1277722&cjsku=S1277722",
+    "employee": "Rick W."
+  },
+  {
+    "title": "St Michael Insulated Tumbler",
+    "image": "http://static.trinityroad.com/prod/500/9720061.jpg",
+    "url": "https://www.tkqlhce.com/click-101756007-13680647?url=https%3A%2F%2Fwww.catholiccompany.com%2Fst-michael-insulated-tumbler-i133886%3Fsku%3D9720061%26amp%3Butm_source%3Dcj%26amp%3Butm_medium%3Daffiliate&cjsku=9720061",
+    "employee": "Amy D."
+  },
+  {
+    "title": "AKEYDIY Heat Press Machine Swing Away Heat Press / Tumbler Press",
+    "image": "https://p16-oec-general-useast5.ttcdn-us.com/tos-useast5-i-omjb5zjo8w-tx/8339fe7efb2d402c99b146275b7f379e~tplv-fhlh96nyum-origin-jpeg.jpeg?dr=12178&from=520841845&idc=useast5&ps=933b5bde&shcp=b3125ac7&shp=1f0b6a75&t=555f072d",
+    "url": "https://www.kqzyfj.com/click-101756007-17099898?url=https%3A%2F%2Fwww.tiktok.com%2Fview%2Fproduct%2F1729469823856513248%3Fchain_key%3D%257B%2522t%2522%253A1%252C%2522k%2522%253A%2522000000000000000007528530745545525006%2522%252C%2522sc%2522%253A%2522OPEN_API%2522%257D%26scene%3Dpdp%26utm_source%3Dopen_api%26trackParams%3D%257B%2522enter_from_info%2522%253A%2522product_share_outside%2522%252C%2522source_page_type%2522%253A%2522product_share%2522%252C%2522enable_shop_tab_popup%2522%253A1%257D%26share_app_id%3D1233&cjsku=1729469823856513248",
+    "employee": "JaeShawn D."
+  },
+  {
+    "title": "Botanic Choice Super Choice Fish Oil 90 Softgels",
+    "image": "https://www.botanicchoice.com/images/marketplace-images/703308930023/703308930023-1.jpg",
+    "url": "https://www.tkqlhce.com/click-101756007-15706338?url=https%3A%2F%2Fwww.botanicchoice.com%2FEssential-Fatty-Acids%2FSuper-Fish-Oil-90-softgels.axd%3Fsrc%3DAFFILIATEEG&cjsku=1637",
+    "employee": "Simon D."
+  },
+  {
+    "title": "Lighting New York Naomi 42x36 Vintage Bronze Mirror",
+    "image": "https://media.lightingnewyork.com/vendors/elg/zoom/mr7f3642vb_0.jpg",
+    "url": "https://www.tkqlhce.com/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Fhome-decor%2Fwall-mirrors%2Felegant-lighting-naomi-wall-mirrors-mr7f3642vb%2F3004823.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DHome-Decor-Wall-Mirrors%26utm_term%3D4389629&cjsku=3004823",
+    "employee": "Sebastian D."
+  },
+  {
+    "title": "Lighting New York Americana 60x21 Natural Wood Vanity Sink Set",
+    "image": "https://media.lightingnewyork.com/vendors/elg/zoom/vf15060nw.jpg",
+    "url": "https://www.anrdoezrs.net/click-101756007-17013501?url=https%3A%2F%2Flightingnewyork.com%2Fproduct%2Ffurniture-and-decor%2Ffurniture%2Fvanities%2Felegant-lighting-americana-vanities-vf15060nw%2F2379957.html%3Fvip%3D93WWQ3YP%26utm_source%3Dcj%26utm_medium%3Daffiliate%26utm_campaign%3DElegant-Lighting%26utm_content%3DFurniture-Vanities%26utm_term%3D4175308&cjsku=2379957",
+    "employee": "Riley A."
+  },
+  {
+    "title": "Mont Blanc Emblem Cologne for Men",
+    "image": "https://www.fragranceshop.com/wp-content/uploads/2024/06/FS36371.jpg",
+    "url": "https://www.kqzyfj.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fmont-blanc-emblem-for-men%2F%3Fattribute_pa_size%3Deau-de-toilette-spray-3-4-oz%26wmc-currency%3DUSD&cjsku=FS36371ga",
+    "employee": "Bill F."
+  },
+  {
+    "title": "Creed Fleurs De Gardenia Perfume for Women",
+    "image": "https://www.fragranceshop.com/wp-content/uploads/2024/06/fs89751.jpg",
+    "url": "https://www.tkqlhce.com/click-101756007-16941446?url=https%3A%2F%2Fwww.fragranceshop.com%2Fproduct%2Fcreed-fleurs-de-gardenia-for-women%2F%3Fattribute_pa_size%3Deau-de-parfum-splash-8-4-oz%26wmc-currency%3DUSD&cjsku=FS89751ga",
+    "employee": "Sara O."
+  },
+  {
+    "title": "Diecast 2021 Porsche 911 Turbo S",
+    "image": "http://www.diecastmodelswholesale.com/product_images/z/401/155069174-BOX__87149.jpg",
+    "url": "https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2F2021-porsche-911-turbo-s-with-sportdesign-package-20-viola-purple-metallic-with-silver-stripes-limited-edition-to-504-pieces-worldwide-1-18-diecast-model-car-by-minichamps%2F%3Fsite%3Dgoogle_base&cjsku=155069174",
+    "employee": "Jerry L."
+  },
+  {
+    "title": "Diecast Komatsu HD605 Off-Highway Dump Truck",
+    "image": "http://www.diecastmodelswholesale.com/product_images/e/004/UH8009_-_6__16677.jpg",
+    "url": "https://www.jdoqocy.com/click-101756007-13703981?url=http%3A%2F%2Fwww.diecastmodelswholesale.com%2Fkomatsu-hd605-off-highway-dump-truck-the-experts-line-1-50-diecast-model-by-universal-hobbies%2F%3Fsite%3Dgoogle_base&cjsku=UH8009",
+    "employee": "Troy I."
+  },
+  {
+    "title": "Handmade Artisan Jewelry by SilverRushStyle",
+    "image": "https://www.tqlkg.com/image-101756007-11272760",
+    "url": "https://www.tkqlhce.com/click-101756007-11276674",
+    "employee": "Annie T."
+  }
+];
+    const grid = document.getElementById("product-grid");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-</main>
+    // Duplicate the partner group so the logo banner scrolls seamlessly.
+    const partnerTrack = document.querySelector(".partner-marquee-track");
+    const partnerGroup = partnerTrack?.querySelector(".partner-marquee-group");
+    if (partnerTrack && partnerGroup && !reducedMotion) {
+      const partnerClone = partnerGroup.cloneNode(true);
+      partnerClone.setAttribute("aria-hidden", "true");
+      partnerClone.querySelectorAll("a").forEach(link => link.setAttribute("tabindex", "-1"));
+      partnerTrack.appendChild(partnerClone);
+    }
 
-<footer>
-     <!-- TrustBox widget - Review Collector -->
-<div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6a0fa7f7bcabb859c867b935" data-style-height="52px" data-style-width="100%" data-token="1d0ebbf3-e5a6-4521-93e2-ff0e7b06737e">
-  <a href="https://www.trustpilot.com/review/clublss.com" target="_blank" rel="noopener">Trustpilot</a>
-</div>
-<!-- End TrustBox widget -->
-    © 2026 Signature & Letter SS Blog Market
-</footer>
+    function makeBillboard(number) {
+      const section = document.createElement("section");
+      section.className = "billboard";
+      section.setAttribute("aria-label", `Billboard ${number}`);
+      section.dataset.billboard = String(number);
 
+      const heading = document.createElement("div");
+      heading.className = "billboard-heading";
+      heading.textContent = `Billboard #${number}`;
+      section.appendChild(heading);
 
-<script>
-(function () {
-    const snowLayer = document.getElementById("christmas-snow");
-    if (!snowLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const track = document.createElement("div");
+      track.className = "billboard-track";
+      const dots = document.createElement("div");
+      dots.className = "billboard-dots";
+      dots.setAttribute("aria-label", `Billboard ${number} slides`);
+      section.append(track, dots);
 
-    const flakeCount = 54;
-    const flakes = ["❄", "❅", "❆", "·"];
+      const slides = billboardAds[number] || [{
+        image: "", title: `Billboard #${number}`, message: "Add your advertisement in the billboardAds section of this file.", link: "#product-grid"
+      }];
 
-    for (let i = 0; i < flakeCount; i++) {
+      slides.forEach((ad, index) => {
+        const slide = document.createElement("a");
+        slide.className = "billboard-slide" + (ad.image ? " has-image" : "");
+        slide.href = ad.link || "#product-grid";
+        slide.setAttribute("aria-label", `${ad.title || `Billboard ${number}`} — ${ad.message || "Open advertisement"}`);
+        if (ad.image) {
+          const image = document.createElement("img");
+          image.src = ad.image;
+          image.alt = "";
+          image.loading = number === 1 && index === 0 ? "eager" : "lazy";
+          slide.appendChild(image);
+        }
+        const copy = document.createElement("div");
+        copy.className = "billboard-copy";
+        const title = document.createElement("h2");
+        title.textContent = ad.title || "Featured advertisement";
+        const message = document.createElement("p");
+        message.textContent = ad.message || "Explore this featured promotion.";
+        copy.append(title, message);
+        slide.appendChild(copy);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "billboard-dot";
+        dot.setAttribute("aria-label", `Show advertisement ${index + 1} on billboard ${number}`);
+        dot.addEventListener("click", () => showSlide(index));
+        dots.appendChild(dot);
+      });
+
+      const slideNodes = Array.from(track.children);
+      const dotNodes = Array.from(dots.children);
+      let activeIndex = 0;
+      function showSlide(index) {
+        activeIndex = (index + slideNodes.length) % slideNodes.length;
+        slideNodes.forEach((node, i) => node.classList.toggle("is-active", i === activeIndex));
+        dotNodes.forEach((node, i) => node.setAttribute("aria-current", i === activeIndex ? "true" : "false"));
+      }
+      showSlide(0);
+      if (!reducedMotion && slideNodes.length > 1) {
+        window.setInterval(() => showSlide(activeIndex + 1), 5000);
+      }
+      return section;
+    }
+
+    function makeProductCard(product, index) {
+      const card = document.createElement("article");
+      card.className = "listing";
+
+      const imageLink = document.createElement("a");
+      imageLink.className = "product-image-link";
+      imageLink.href = product.url;
+      imageLink.target = "_blank";
+      imageLink.rel = "sponsored noopener";
+      imageLink.setAttribute("aria-label", `View ${product.title}`);
+
+      const image = document.createElement("img");
+      image.src = product.image;
+      image.alt = product.title;
+      image.loading = index < 8 ? "eager" : "lazy";
+      image.decoding = "async";
+      imageLink.appendChild(image);
+
+      const details = document.createElement("div");
+      details.className = "details";
+      const title = document.createElement("h2");
+      title.textContent = product.title;
+      const employee = document.createElement("p");
+      employee.className = "employee";
+      employee.textContent = product.employee ? `Featured by: ${product.employee}` : "";
+
+      const buy = document.createElement("a");
+      buy.className = "buy-link";
+      buy.href = product.url;
+      buy.target = "_blank";
+      buy.rel = "sponsored noopener";
+      buy.textContent = "Shop Now";
+
+      details.append(title, employee, buy);
+      card.append(imageLink, details);
+      return card;
+    }
+
+    // Billboard #1 first; another numbered billboard follows each group of six products.
+    grid.appendChild(makeBillboard(1));
+    products.forEach((product, index) => {
+      grid.appendChild(makeProductCard(product, index));
+      if ((index + 1) % 6 === 0 && index < products.length - 1) {
+        const nextBillboardNumber = Math.floor((index + 1) / 6) + 1;
+        grid.appendChild(makeBillboard(nextBillboardNumber));
+      }
+    });
+
+    // Decorative snow. Respects reduced-motion preferences.
+    if (!reducedMotion) {
+      const snow = document.getElementById("christmas-snow");
+      for (let i = 0; i < 34; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
-        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-
-        flake.style.setProperty("--snow-left", (Math.random() * 100) + "vw");
-        flake.style.setProperty("--snow-size", (10 + Math.random() * 17) + "px");
-        flake.style.setProperty("--snow-opacity", (0.35 + Math.random() * 0.6).toFixed(2));
-        flake.style.setProperty("--snow-duration", (9 + Math.random() * 13) + "s");
-        flake.style.setProperty("--snow-delay", (-Math.random() * 22) + "s");
-        flake.style.setProperty("--snow-drift", ((Math.random() - 0.5) * 22) + "vw");
-
-        snowLayer.appendChild(flake);
+        flake.textContent = "❄";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${9 + Math.random() * 12}px`;
+        flake.style.animationDuration = `${8 + Math.random() * 13}s`;
+        flake.style.animationDelay = `${Math.random() * -18}s`;
+        snow.appendChild(flake);
+      }
     }
-})();
-</script>
-
+  </script>
 </body>
 </html>
+
