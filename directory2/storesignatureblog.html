@@ -237,7 +237,17 @@
             });
             result.appendChild(summary);
             addText(result, "div", `${Number(stats.undetected || 0)} engines did not detect the URL. Results can change as vendors update their verdicts.`, "vt-small");
-            const detections = (analysis.results || []).filter(item => item.category === "malicious" || item.category === "suspicious").slice(0, 8);
+           const scanResults = Array.isArray(analysis.results)
+  ? analysis.results
+  : [];
+
+const detections = scanResults
+  .filter(item =>
+    item &&
+    (item.category === "malicious" ||
+     item.category === "suspicious")
+  )
+  .slice(0, 8);
             if (detections.length) {
               addText(result, "strong", "Detection details");
               const list = document.createElement("ul"); list.className = "vt-engine-list";
