@@ -15,6 +15,31 @@
     .site-header h1{margin:8px 0;font:700 clamp(1.7rem,4vw,2.6rem) Georgia,serif}
     .site-header p{margin:0;color:#f3e8ca}
     .header-rule{width:108px;height:3px;margin:16px auto 0;background:var(--gold)}
+
+    /* Header link-safety widget */
+    .link-check-widget{width:min(720px,94%);margin:18px auto 0;padding:12px 14px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12;text-align:left}
+    .link-check-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#fff;font-weight:700;font-size:.95rem}
+    .link-check-title span{font-size:1.1rem}
+    .link-check-form{display:flex;gap:8px}
+    .link-check-input{flex:1;min-width:0;padding:11px 12px;border:1px solid #ffffff88;border-radius:7px;background:#fff;color:#26332d;font:inherit;font-size:.92rem}
+    .link-check-button{padding:10px 16px;border:0;border-radius:7px;background:var(--gold);color:#20382a;font:700 .9rem Arial,Helvetica,sans-serif;cursor:pointer}
+    .link-check-button:hover,.link-check-button:focus-visible{background:#ead39b}
+    .link-check-result{display:none;margin:9px 0 0;padding:9px 11px;border-radius:7px;background:#fff;color:#26332d;font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
+    .link-check-result.is-visible{display:block}
+    .link-check-result[data-level="caution"]{border-left:4px solid #d39a27}
+    .link-check-result[data-level="danger"]{border-left:4px solid #b83b32}
+    .link-check-result[data-level="ok"]{border-left:4px solid #43865c}
+    .link-check-note{margin:7px 0 0;color:#f3e8ca;font-size:.72rem;line-height:1.4}
+    .vt-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+    .vt-stat{padding:8px;border-radius:7px;background:#f6f4ed;text-align:center}
+    .vt-stat strong{display:block;font-size:1.15rem;color:#26332d}
+    .vt-stat span{font-size:.7rem;color:#68736d}
+    .vt-report{display:inline-block;margin-top:9px;color:#174b36;font-weight:700;text-decoration:underline}
+    .vt-engine-list{margin:8px 0 0;padding-left:20px}
+    .vt-engine-list li{margin:3px 0}
+    .vt-small{margin-top:8px;font-size:.75rem;color:#68736d}
+    @media(max-width:520px){.link-check-form{flex-direction:column}.link-check-button{width:100%}.link-check-widget{padding:11px}}
+
     /* Continuously scrolling partner-logo banner */
     .partner-marquee{position:relative;overflow:hidden;width:100%;padding:8px 0;background:#fffaf0;border-bottom:1px solid var(--line)}
     .partner-marquee-track{display:flex;width:max-content;will-change:transform;animation:partner-scroll 24s linear infinite}
@@ -71,6 +96,19 @@
     <h1>Signature &amp; Letters Blog Marketplace</h1>
     <p>Thoughtful finds, special offers &amp; featured favorites</p>
     <div class="header-rule" aria-hidden="true"></div>
+
+    <section class="link-check-widget" aria-labelledby="link-check-heading">
+      <h2 class="link-check-title" id="link-check-heading"><span aria-hidden="true">NordVPN Shield</span>
+      <a href="https://www.kqzyfj.com/click-101756007-13795051" target="_top">
+<img src="https://www.lduhtrp.net/image-101756007-13795051" width="200" height="200" alt="" border="0"/></a></h2>
+      <form class="link-check-form" id="link-check-form">
+        <label for="link-check-url" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Paste a website link</label>
+        <input class="link-check-input" id="link-check-url" type="text" inputmode="url" autocomplete="url" placeholder="Paste a link to check (including affiliate links)" required>
+        <button class="link-check-button" type="submit">Check Link</button>
+      </form>
+      <div class="link-check-result" id="link-check-result" role="status" aria-live="polite"></div>
+      <p class="link-check-note">Powered by NordVPN </p>
+    </section>
   </header>
 
   <!-- PARTNER LOGO SCROLLING BANNER
@@ -117,6 +155,112 @@
     <p><strong>Signature &amp; Letters Blog Marketplace</strong></p>
     <p>Thank you for visiting and supporting our featured partners.</p>
   </footer>
+
+  <script>
+    /* VirusTotal URL checker. The API key stays in the Cloudflare Worker. */
+    (() => {
+      const API_BASE = "https://signature-letters-virustotal.signatureletterssblog.workers.dev";
+      const form = document.getElementById("link-check-form");
+      const input = document.getElementById("link-check-url");
+      const result = document.getElementById("link-check-result");
+      const button = form?.querySelector("button[type=submit]");
+      if (!form || !input || !result || !button) return;
+
+      const showMessage = (message, level = "caution") => {
+        result.replaceChildren();
+        result.className = "link-check-result is-visible";
+        result.dataset.level = level;
+        result.textContent = message;
+      };
+      const addText = (parent, tag, text, className) => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        parent.appendChild(node);
+        return node;
+      };
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        let url;
+        try {
+          const raw = input.value.trim();
+          url = new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:\/\//.test(raw) ? raw : "https://" + raw);
+          if (!["http:", "https:"].includes(url.protocol) || !url.hostname || url.username || url.password) throw new Error("Enter a normal HTTP or HTTPS website link without embedded login details.");
+        } catch (error) {
+          showMessage(error.message || "Please enter a valid website URL.", "danger");
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Submitting…";
+        showMessage("Submitting this URL to VirusTotal for analysis…", "caution");
+        try {
+          if (API_BASE.includes("YOUR-WORKER-NAME")) throw new Error("The Cloudflare Worker URL has not been configured in this page.");
+          const submitted = await fetch(API_BASE + "/api/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: url.href })
+          });
+          const submission = await submitted.json();
+          if (!submitted.ok) throw new Error(submission.error || "VirusTotal could not accept this URL.");
+
+          showMessage("URL submitted. Waiting for VirusTotal analysis…", "caution");
+          let analysis = null;
+          for (let attempt = 0; attempt < 5; attempt++) {
+            await sleep(attempt === 0 ? 1800 : 2500);
+            const response = await fetch(API_BASE + "/api/analysis?id=" + encodeURIComponent(submission.analysisId));
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.error || "Could not retrieve the VirusTotal analysis.");
+            analysis = payload;
+            if (payload.status === "completed") break;
+          }
+
+          result.replaceChildren();
+          result.className = "link-check-result is-visible";
+          const stats = analysis?.stats || {};
+          if (analysis?.status !== "completed") {
+            result.dataset.level = "caution";
+            addText(result, "strong", "Analysis is still processing");
+            addText(result, "div", "Your URL was submitted successfully. Open the VirusTotal report to see the latest status.");
+          } else {
+            const malicious = Number(stats.malicious || 0);
+            const suspicious = Number(stats.suspicious || 0);
+            result.dataset.level = malicious > 0 ? "danger" : suspicious > 0 ? "caution" : "ok";
+            addText(result, "strong", malicious > 0 ? "VirusTotal detected malicious activity" : suspicious > 0 ? "VirusTotal reported suspicious activity" : "No malicious detections reported");
+            const summary = document.createElement("div");
+            summary.className = "vt-summary";
+            [[malicious, "Malicious"], [suspicious, "Suspicious"], [Number(stats.harmless || 0), "Harmless"]].forEach(([value, label]) => {
+              const cell = document.createElement("div"); cell.className = "vt-stat";
+              addText(cell, "strong", String(value)); addText(cell, "span", label); summary.appendChild(cell);
+            });
+            result.appendChild(summary);
+            addText(result, "div", `${Number(stats.undetected || 0)} engines did not detect the URL. Results can change as vendors update their verdicts.`, "vt-small");
+            const detections = (analysis.results || []).filter(item => item.category === "malicious" || item.category === "suspicious").slice(0, 8);
+            if (detections.length) {
+              addText(result, "strong", "Detection details");
+              const list = document.createElement("ul"); list.className = "vt-engine-list";
+              detections.forEach(item => addText(list, "li", `${item.engine_name || "Security vendor"}: ${item.result || item.category}`));
+              result.appendChild(list);
+            }
+          }
+          const report = document.createElement("a");
+          report.className = "vt-report";
+          report.href = "https://www.virustotal.com/gui/url/" + encodeURIComponent(submission.urlId) + "/detection";
+          report.target = "_blank"; report.rel = "noopener noreferrer";
+          report.textContent = "View full VirusTotal report ↗";
+          result.appendChild(report);
+          addText(result, "div", "Important: submitting a URL shares it with VirusTotal and may make it available to the VirusTotal community. Do not submit private, confidential, or personal links.", "vt-small");
+        } catch (error) {
+          showMessage(error.message || "The scan could not be completed. Please try again later.", "danger");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Check Link";
+        }
+      });
+    })();
+  </script>
 
   <script>
     /* ================================================================
@@ -553,4 +697,3 @@
   </script>
 </body>
 </html>
-
