@@ -271,6 +271,177 @@ nav a {
                      
      <div class="left-column"></p></div>
      <div class="post" id="nothin" data-id="nothin1"><rssapp-list id="tqDwsMwdwR7bFRbw">
+		 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hottest Products Marquee</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.marquee {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  padding: 35px 20px;
+  overflow: hidden;
+  text-align: center;
+  border: 8px solid #b86a00;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #260000,
+    #970900,
+    #3b0000
+  );
+  box-shadow:
+    0 0 15px #ffb000,
+    inset 0 0 25px #ff6a00;
+}
+
+/* Flashing marquee bulbs */
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 16px;
+  background: repeating-radial-gradient(
+    circle,
+    #fffbd0 0px,
+    #fff4a0 4px,
+    #ff9d00 6px,
+    transparent 9px,
+    transparent 22px
+  );
+  filter: drop-shadow(0 0 7px #ffb000);
+  animation: flashing 0.7s infinite alternate;
+}
+
+.marquee::before {
+  top: 7px;
+}
+
+.marquee::after {
+  bottom: 7px;
+  animation-delay: 0.35s;
+}
+
+/* Main lettering */
+.marquee h1 {
+  margin: 0;
+  color: #ffd45c;
+  font-size: clamp(32px, 7vw, 76px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  -webkit-text-stroke: 1px #a94300;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #ffb000,
+    0 0 25px #ff7300,
+    4px 5px 3px #300000;
+  animation: textGlow 1.2s infinite alternate;
+}
+
+/* Side lighting */
+.marquee .side-lights {
+  position: absolute;
+  top: 25px;
+  bottom: 25px;
+  width: 12px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fffbd0 0px,
+    #ffbb22 7px,
+    transparent 10px,
+    transparent 25px
+  );
+  filter: drop-shadow(0 0 6px #ffb000);
+  animation: flashing 0.6s infinite alternate;
+}
+
+.left-lights { left: 8px; }
+.right-lights { right: 8px; }
+
+@keyframes flashing {
+  0% {
+    opacity: 0.35;
+    filter: brightness(0.7) drop-shadow(0 0 2px #ffb000);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.8) drop-shadow(0 0 12px #fff000);
+  }
+}
+
+@keyframes textGlow {
+  from {
+    text-shadow:
+      0 0 5px #fff,
+      0 0 12px #ffb000,
+      0 0 20px #ff7300,
+      4px 5px 3px #300000;
+  }
+  to {
+    text-shadow:
+      0 0 10px #fff,
+      0 0 25px #fff000,
+      0 0 40px #ff7300,
+      4px 5px 3px #300000;
+  }
+}
+
+@media (max-width: 500px) {
+  .marquee {
+    min-height: 130px;
+    padding: 30px 12px;
+    border-width: 5px;
+  }
+
+  .marquee h1 {
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee::before,
+  .marquee::after,
+  .marquee h1,
+  .side-lights {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="marquee">
+  <div class="side-lights left-lights"></div>
+  <div class="side-lights right-lights"></div>
+
+  <h1>
+    Hottest<br>Products
+  </h1>
+</div>
+
+</body>
+</html>
+
          
          <a href="https://www.anrdoezrs.net/click-101756007-17126278" target="_top">
 <img src="https://www.ftjcfx.com/image-101756007-17126278" width="468" height="60" alt="" border="0"/></a>
