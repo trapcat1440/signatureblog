@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature & Letter SS | Loyalty Program</title>
+  <link rel="icon" href="https://i.imghippo.com/files/Ngr2023LA.png" type="image/png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #e0e0e0; color: #000; line-height: 1.55; }
+    header {
+      background: red; color: white; padding: 15px 20px;
+      display: flex; align-items: center; gap: 15px; flex-wrap: wrap;
+    }
+    header img { height: 60px; width: auto; object-fit: contain; }
+    header h1 { font-size: 24px; }
+    header p { font-size: 18px; }
+    nav { background: #336699; padding: 10px 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main {
+      display: flex; gap: 20px; padding: 20px; max-width: 1400px;
+      margin: auto; align-items: flex-start;
+    }
+    .ads-column { width: 180px; flex-shrink: 0; position: sticky; top: 20px; }
+    .left-column { flex: 1; min-width: 0; }
+    .right-column { width: 260px; flex-shrink: 0; }
+    .post {
+      background: #fff; border: 1px solid #ccc; padding: 20px;
+      margin-bottom: 20px; border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+    .post h1, .post h2 { color: #003366; margin: 0 0 12px; }
+    .post h1 { font-size: 28px; }
+    .post h2 { font-size: 21px; }
+    .post h3 { color: #003366; margin: 16px 0 8px; font-size: 17px; }
+    .post p { margin: 0 0 12px; }
+    .post ul { padding-left: 22px; margin: 8px 0 16px; }
+    .post li { margin: 5px 0; }
+    .sidebar-box {
+      background: white; padding: 10px; margin-bottom: 20px;
+      border: 1px solid #ccc; font-size: 12px; text-align: center;
+    }
+    .sidebar-box h3 { font-size: 14px; margin-bottom: 8px; color: #003366; text-align: center; }
+    .store-image { display: block; width: 100%; max-width: 100%; height: auto; }
+    .web3-calendar {
+      width: 52px; height: 52px; border-radius: 13px;
+      background: linear-gradient(135deg, #17102f, #101c3d);
+      border: 1px solid #8b5cf6; box-shadow: 0 0 15px #8b5cf655, inset 0 0 12px #22d3ee22;
+      display: flex; flex-direction: column; align-items: center; overflow: hidden; margin-bottom: 14px;
+    }
+    .calendar-top {
+      width: 100%; height: 13px; background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      display: flex; justify-content: space-evenly;
+    }
+    .calendar-top span { width: 3px; height: 7px; background: white; border-radius: 3px; }
+    .calendar-date { color: #67e8f9; font-size: 23px; font-weight: 800; margin-top: 5px; text-shadow: 0 0 10px #22d3ee; }
+    .tier { border-top: 1px solid #ddd; padding-top: 12px; margin-top: 14px; }
+    .tier:first-of-type { border-top: 0; padding-top: 0; }
+    .points { color: #003366; font-weight: bold; }
+    .notice { background: #f3f6fa; border-left: 4px solid #336699; padding: 12px; margin: 14px 0; }
+    .registration-placeholder { border: 1px dashed #336699; padding: 16px; background: #f8fbff; border-radius: 5px; }
+    .shop-thumbnails { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .shop-thumbnails a img { width: 48px; height: auto; border: 1px solid #ccc; transition: transform .2s; }
+    .shop-thumbnails a img:hover { transform: scale(1.2); border-color: #336699; }
+    footer {
+      background: #003366; color: white; text-align: center;
+      padding: 15px; margin-top: 20px; font-size: 12px;
+    }
+    
+.register-button {
+    display: inline-block;
+    background: #336699;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.register-button:hover {
+    background: #003366;
+}
+
+    @media (max-width: 900px) {
+      main { flex-wrap: wrap; }
+      .ads-column { width: 100%; position: static; }
+      .ads-column .sidebar-box { max-width: 420px; margin: 0 auto 20px; }
+      .left-column { flex: 1 1 60%; }
+      .right-column { width: 220px; }
+    }
+    @media (max-width: 650px) {
+      header { align-items: center; }
+      header img { height: 48px; }
+      header h1 { font-size: 19px; }
+      header p { font-size: 16px; }
+      main { display: block; padding: 12px; }
+      .ads-column, .left-column, .right-column { width: 100%; }
+      .post { padding: 16px; }
+      .right-column { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <img src="https://i.imghippo.com/files/pAm5784YCA.png" alt="Signature & Letter SS blog logo">
+  <h1>Signature & Letter SS |</h1>
+  <p>Loyalty Program</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#tiers">Loyalty Tiers</a>
+  <a href="#rewards">Rewards</a>
+  <a href="#register">Register</a>
+</nav>
+
+<main>
+  <!-- Left promotional column -->
+  <aside class="ads-column">
+    <div class="sidebar-box">
+      <img class="store-image" src="https://i.postimg.cc/9Qd3NRsM/Signature-Blog-Store-(5).png" alt="Signature Blog Store">
+       <h2 id="tiers">Tiers of Loyalty</h2>
+      <div class="tier">
+        <h3>Tier 1 — Social Starter <span class="points">· 10 points</span></h3>
+        <ul>
+          <li>Share a Pinterest post from Signature Blog and leave a comment.</li>
+          <li>Share a favorite sign on Instagram and use <strong>#SignatureLettersMedia</strong>.</li>
+        </ul>
+        <p class="points">Earn 10 points after both activities are completed and approved.</p>
+      </div>
+
+      <div class="tier">
+        <h3>Tier 2 — Social Supporter <span class="points">· 30 points</span></h3>
+        <ul>
+          <li>Follow our Facebook page.</li>
+          <li>Comment on a Facebook post and use <strong>#SignatureLettersMedia</strong>.</li>
+          <li>Complete one free questionnaire based on your ZIP code.</li>
+        </ul>
+        <p class="points">Earn 30 points after all three activities are completed and approved.</p>
+      </div>
+
+      <div class="tier">
+        <h3>Tier 3 — Signature VIP <span class="points">· 40 points</span></h3>
+        <ul>
+          <li>Subscribe to our YouTube channel and watch an entire video.</li>
+          <li>Share your favorite sign in a story and use the designated sign hashtag (for example, <strong>#Sign[Number]</strong>).</li>
+          <li>Complete two ZIP-code-based questionnaires.</li>
+          <li>Tell us your favorite sign through Facebook Messenger.</li>
+        </ul>
+        <p class="points">Earn 40 points after all four activities are completed and approved.</p>
+      </div>
+
+      <h2 id="rewards">Rewards — Redeem Your Points</h2>
+      <ul>
+        <li>$5 PayPal e-gift card — <strong>300 points</strong></li>
+        <li>$10 PayPal e-gift card — <strong>800 points</strong></li>
+        <li>$10 Target gift card — <strong>800 points</strong></li>
+        <li>V.I.R.A.L Patreon feature — <strong>800 points</strong>, subject to eligibility and review; profile exposure may reach up to 10,000 viewers.</li>
+      </ul>
+
+      <h2 id="register">Loyalty ID Registration</h2>
+      <div class="registration-placeholder">
+  <strong>Register for your Loyalty ID.</strong>
+  <p>Receive your unique Loyalty ID automatically when you join.</p>
+</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main loyalty-program content -->
+  <section class="left-column" aria-label="Loyalty program details">
+    <article class="post">
+      <div class="web3-calendar" aria-label="Calendar icon">
+        <div class="calendar-top"><span></span><span></span></div>
+        <div class="calendar-date">5</div>
+      </div>
+
+      <h1>Loyalty Program</h1>
+      <h2 id="how-it-works">Get My Unique ID</h2>
+      
+<div class="registration-box">
+    <p>Join Signature & Letter SS and receive your unique Loyalty ID. No username or email required.</p>
+
+    <button class="register-button" id="registerBtn" type="button">
+        Join the Loyalty Program
+    </button>
+
+    <div id="registrationResult" style="display:none; margin-top:15px;">
+        <h3>Your Unique Loyalty ID:</h3>
+        <p id="loyaltyIdDisplay" style="font-size:22px;font-weight:bold;color:#003366;"></p>
+
+        <button class="register-button" id="copyIdBtn" type="button">
+            Copy My ID
+        </button>
+
+        <p><strong>Important:</strong> Save your ID. You will need it to access your account.</p>
+    </div>
+
+    <p id="registrationMessage" style="margin-top:12px;" role="status" aria-live="polite"></p>
+</div>
+
+      <p>Participating in the Signature & Letter SS Loyalty Program means completing free and easy activities that support our community. Earn points for completed tiers and redeem eligible points for cash and e-gift card rewards.</p>
+      <p><strong>How it works:</strong> Register to receive your unique Loyalty ID, complete the activities in a tier, and submit them for review. Points are awarded after every activity in that tier has been completed and approved.</p>
+      <div class="notice">
+        <strong>Privacy-friendly registration:</strong> The planned program uses a unique Loyalty ID rather than requiring an email address or a traditional account.
+      </div>
+
+      
+    </article>
+  </section>
+  <section class="left-column" aria-label="Loyalty program details">
+    <article class="post">
+      <div class="web3-calendar" aria-label="Calendar icon">
+        <div class="calendar-top"><span></span><span></span></div>
+        <div class="calendar-date">5</div>
+      </div>
+
+      <h1> View MyAccount</h1>
+      <h2 id="how-it-works">Point:</h2>
+      
+<div class="registration-box">
+    <p>Store your unique ID , if lost no rewards can be redeemed.</p>
+
+    <button class="register-button" onclick="alert('Registration coming soon!')">
+        Unique ID:
+    </button>
+    <h1>Points available : ""</h1>
+</div>
+
+      <p>Participating in the Signature & Letter SS Loyalty Program means completing free and easy activities that support our community. Earn points for completed tiers and redeem eligible points for cash and e-gift card rewards.</p>
+      <p><strong>How it works:</strong> Register with a username, receive a unique Loyalty ID, complete the activities in a tier, and submit them for review. Points are awarded after every activity in that tier has been completed and approved.</p>
+      <div class="notice">
+        <strong>Privacy-friendly registration:</strong> The planned program uses a unique Loyalty ID rather than requiring an email address or a traditional account.
+      </div>
+
+      
+    </article>
+  </section>
+
+  <!-- Right shop / feed column -->
+  <aside class="right-column" aria-label="Shop and updates">
+    <div class="sidebar-box">
+      <h3>Shop</h3>
+      <a href="https://www.tkqlhce.com/click-101756007-10355974" target="_top" rel="sponsored">
+        <img src="https://www.tqlkg.com/image-101756007-10355974" width="125" height="125" alt="Shop promotion" style="max-width:100%;height:auto;border:0">
+      </a>
+    </div>
+    <div class="sidebar-box">
+      <h3>Latest Updates</h3>
+      <rssapp-carousel id="L9FKPUBvcnlSTfit"></rssapp-carousel>
+      <script src="https://widget.rss.app/v1/carousel.js" async></script>
+    </div>
+  </aside>
+</main>
+
+<footer>&copy; 2026 Signature & Letter SS | All Rights Reserved</footer>
+</body>
+<script>
+
+const WORKER_URL = "https://signature-letters-loyalty.signatureletterssblog.workers.dev";
+
+const registerBtn = document.getElementById("registerBtn");
+const registrationMessage = document.getElementById("registrationMessage");
+const registrationResult = document.getElementById("registrationResult");
+const loyaltyIdDisplay = document.getElementById("loyaltyIdDisplay");
+
+// Restore an existing ID saved in this browser.
+const savedID = localStorage.getItem("loyaltyId");
+
+if (savedID) {
+    loyaltyIdDisplay.textContent = savedID;
+    registrationResult.style.display = "block";
+    registerBtn.textContent = "Already Registered";
+    registerBtn.disabled = true;
+}
+
+// REGISTER
+registerBtn.addEventListener("click", async function () {
+
+    registerBtn.disabled = true;
+    registerBtn.textContent = "Creating Your ID...";
+    registrationMessage.textContent = "";
+
+    try {
+        const response = await fetch(
+            `${WORKER_URL}/api/register`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({})
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(
+                data.error || data.message || "Registration failed."
+            );
+        }
+
+        const loyaltyID =
+            data.loyaltyId ||
+            data.loyaltyID ||
+            data.id;
+
+        if (!loyaltyID) {
+            throw new Error("No Loyalty ID was returned by Cloudflare.");
+        }
+
+        // Save and display the generated ID.
+        localStorage.setItem("loyaltyId", loyaltyID);
+
+        loyaltyIdDisplay.textContent = loyaltyID;
+        registrationResult.style.display = "block";
+
+        registrationMessage.textContent =
+            "Congratulations! Your registration was successful.";
+
+        registrationMessage.style.color = "green";
+
+        registerBtn.textContent = "Registration Complete";
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        registrationMessage.textContent = error.message;
+        registrationMessage.style.color = "red";
+
+        registerBtn.disabled = false;
+        registerBtn.textContent = "Join the Loyalty Program";
+    }
+});
+
+// COPY ID
+document.getElementById("copyIdBtn").addEventListener("click", async function () {
+
+    const id = loyaltyIdDisplay.textContent;
+
+    try {
+        await navigator.clipboard.writeText(id);
+        this.textContent = "ID Copied!";
+    } catch {
+        alert("Please save your Loyalty ID: " + id);
+    }
+});
+</script>
+
+</html>
