@@ -270,7 +270,6 @@ const registrationMessage = document.getElementById("registrationMessage");
 const registrationResult = document.getElementById("registrationResult");
 const loyaltyIdDisplay = document.getElementById("loyaltyIdDisplay");
 
-// Restore an existing ID saved in this browser.
 const savedID = localStorage.getItem("loyaltyId");
 
 if (savedID) {
@@ -280,20 +279,27 @@ if (savedID) {
     registerBtn.disabled = true;
 }
 
-// REGISTER
 registerBtn.addEventListener("click", async function () {
-
     registerBtn.disabled = true;
     registerBtn.textContent = "Creating Your ID...";
     registrationMessage.textContent = "";
 
     try {
+        // Keep the same key if a request needs to be retried.
+        let requestKey = localStorage.getItem("loyaltyRequestKey");
+
+        if (!requestKey) {
+            requestKey = crypto.randomUUID();
+            localStorage.setItem("loyaltyRequestKey", requestKey);
+        }
+
         const response = await fetch(
             `${WORKER_URL}/api/register`,
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Idempotency-Key": requestKey
                 },
                 body: JSON.stringify({})
             }
@@ -301,22 +307,18 @@ registerBtn.addEventListener("click", async function () {
 
         const data = await response.json();
 
-        if (!response.ok || data.success === false) {
+        if (!response.ok || data.success !== true) {
             throw new Error(
                 data.error || data.message || "Registration failed."
             );
         }
 
-        const loyaltyID =
-            data.loyaltyId ||
-            data.loyaltyID ||
-            data.id;
+        const loyaltyID = data.loyaltyId;
 
         if (!loyaltyID) {
-            throw new Error("No Loyalty ID was returned by Cloudflare.");
+            throw new Error("Cloudflare did not return a Loyalty ID.");
         }
 
-        // Save and display the generated ID.
         localStorage.setItem("loyaltyId", loyaltyID);
 
         loyaltyIdDisplay.textContent = loyaltyID;
@@ -326,14 +328,14 @@ registerBtn.addEventListener("click", async function () {
             "Congratulations! Your registration was successful.";
 
         registrationMessage.style.color = "green";
-
         registerBtn.textContent = "Registration Complete";
 
     } catch (error) {
-
         console.error("Registration error:", error);
 
-        registrationMessage.textContent = error.message;
+        registrationMessage.textContent =
+            "Registration error: " + error.message;
+
         registrationMessage.style.color = "red";
 
         registerBtn.disabled = false;
@@ -341,9 +343,7 @@ registerBtn.addEventListener("click", async function () {
     }
 });
 
-// COPY ID
 document.getElementById("copyIdBtn").addEventListener("click", async function () {
-
     const id = loyaltyIdDisplay.textContent;
 
     try {
@@ -353,6 +353,7 @@ document.getElementById("copyIdBtn").addEventListener("click", async function ()
         alert("Please save your Loyalty ID: " + id);
     }
 });
+
 </script>
 
 </html>
