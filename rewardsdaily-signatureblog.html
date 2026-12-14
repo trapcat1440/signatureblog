@@ -224,14 +224,19 @@
       <h1> View MyAccount</h1>
       <h2 id="how-it-works">Point:</h2>
       
-<div class="registration-box">
-    <p>Store your unique ID , if lost no rewards can be redeemed.</p>
 
-    <button class="register-button" onclick="alert('Registration coming soon!')">
-        Unique ID:
+<div class="registration-box">
+    <p>Store your unique ID. If lost, no rewards can be redeemed.</p>
+
+    <button class="register-button" id="accountLoyaltyIdBtn" type="button">
+        Unique ID: 
     </button>
-    <h1>Points available : ""</h1>
+
+    <h1 id="accountPointsDisplay">Points available:.</h1>
+
+    <p id="accountMessage" role="status" aria-live="polite"></p>
 </div>
+
 
       <p>Participating in the Signature & Letter SS Loyalty Program means completing free and easy activities that support our community. Earn points for completed tiers and redeem eligible points for cash and e-gift card rewards.</p>
       <p><strong>How it works:</strong> Register with a username, receive a unique Loyalty ID, complete the activities in a tier, and submit them for review. Points are awarded after every activity in that tier has been completed and approved.</p>
@@ -353,6 +358,63 @@ document.getElementById("copyIdBtn").addEventListener("click", async function ()
         alert("Please save your Loyalty ID: " + id);
     }
 });
+
+</script>
+<script>
+    
+async function loadMemberAccount() {
+    const accountIDButton = document.getElementById("accountLoyaltyIdBtn");
+    const pointsDisplay = document.getElementById("accountPointsDisplay");
+    const accountMessage = document.getElementById("accountMessage");
+
+    const loyaltyID = localStorage.getItem("loyaltyId");
+
+    if (!loyaltyID) {
+        accountIDButton.textContent = "Unique ID: Not registered";
+        pointsDisplay.textContent = "Points available: 0";
+        accountMessage.textContent = "Register first to view your account.";
+        return;
+    }
+
+    accountIDButton.textContent = "Unique ID: " + loyaltyID;
+    pointsDisplay.textContent = "Points available: Loading...";
+
+    try {
+        const response = await fetch(
+            `${WORKER_URL}/api/account?loyaltyId=${encodeURIComponent(loyaltyID)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.success !== true) {
+            throw new Error(data.error || "Unable to load your account.");
+        }
+
+        pointsDisplay.textContent = "Points available: " + data.points;
+        accountMessage.textContent = "Your account is up to date.";
+        accountMessage.style.color = "green";
+
+    } catch (error) {
+        pointsDisplay.textContent = "Points available: Unable to load";
+        accountMessage.textContent = error.message;
+        accountMessage.style.color = "red";
+    }
+}
+
+document.getElementById("accountLoyaltyIdBtn").addEventListener("click", async function () {
+    const loyaltyID = localStorage.getItem("loyaltyId");
+
+    if (!loyaltyID) return;
+
+    try {
+        await navigator.clipboard.writeText(loyaltyID);
+        this.textContent = "ID Copied!";
+    } catch {
+        alert("Your Loyalty ID is: " + loyaltyID);
+    }
+});
+
+loadMemberAccount();
 
 </script>
 
