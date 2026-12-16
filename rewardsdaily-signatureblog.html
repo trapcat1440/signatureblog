@@ -173,10 +173,81 @@
   <!-- Main loyalty-program content -->
   <section class="left-column" aria-label="Loyalty program details">
     <article class="post">
-      <div class="web3-calendar" aria-label="Calendar icon">
-        <div class="calendar-top"><span></span><span></span></div>
-        <div class="calendar-date">5</div>
-      </div>
+      
+<div class="prizes-banner">
+  <div class="prizes-stars">✦ ★ ✧ ★ ✦</div>
+  <h2>🎁 Sig's PRIZES HERE! 🎁</h2>
+  <p>Your Rewards. Your Chance. Your Prizes!</p>
+  <img src="https://i.postimg.cc/VNDvT2CG/Gemini-Generated-Image-52312dbf0d74aef4.png"width="400">
+  <span>✨ Earn Points • Unlock Rewards • Celebrate! ✨</span>
+</div>
+
+<style>
+.prizes-banner {
+  width: 80%;
+  box-sizing: border-box;
+  padding: 24px 12px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(
+    120deg, #001a38, #07518a, #001a38
+  );
+  border: 3px solid #e8bd55;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: bannerGlow 2.5s ease-in-out infinite;
+}
+
+.prizes-banner h2 {
+  color: #ffd76a;
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 8px 0;
+  letter-spacing: 2px;
+  animation: prizePulse 1.8s ease-in-out infinite;
+}
+
+.prizes-banner p {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.prizes-banner span {
+  color: #ffe8a6;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.prizes-stars {
+  color: #ffd76a;
+  font-size: 24px;
+  letter-spacing: 12px;
+  animation: starFloat 3s ease-in-out infinite;
+}
+
+@keyframes prizePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes starFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes bannerGlow {
+  0%, 100% { box-shadow: 0 0 8px #e8bd55; }
+  50% { box-shadow: 0 0 22px #ffd76a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prizes-banner,
+  .prizes-banner h2,
+  .prizes-stars {
+    animation: none;
+  }
+}
+</style>
 
       <h1>Loyalty Program</h1>
       <h2 id="how-it-works">Get My Unique ID</h2>
@@ -215,10 +286,7 @@
   </section>
   <section class="left-column" aria-label="Loyalty program details">
     <article class="post">
-      <div class="web3-calendar" aria-label="Calendar icon">
-        <div class="calendar-top"><span></span><span></span></div>
-        <div class="calendar-date">5</div>
-      </div>
+      
 
       <h1> View MyAccount</h1>
       <h2 id="how-it-works">Points-</h2>
