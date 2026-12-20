@@ -2331,43 +2331,7 @@ usually the holding period becomes sensitive to the hand. The phone does not hav
 
 &copy; 2026 Signature & Letter SS | All Rights Reserved
 </footer>
-<script>
-document.addEventListener("click", function(event) {
 
-    // Enlarge button
-    const enlarge = event.target.closest(".bubble-button");
-
-    if (enlarge) {
-        const post = enlarge.closest(".post");
-        const bubble = post.querySelector(".text-bubble");
-        const content = post.querySelector(".article-content");
-        const output = bubble.querySelector(".bubble-content");
-
-        // Close other open bubbles
-        document.querySelectorAll(".text-bubble.show").forEach(item => {
-            item.classList.remove("show");
-            const button = item.closest(".post")
-                .querySelector(".bubble-button");
-            if (button) button.setAttribute("aria-expanded", "false");
-        });
-
-        output.innerHTML = content.innerHTML;
-        bubble.classList.add("show");
-        enlarge.setAttribute("aria-expanded", "true");
-    }
-
-    // Close button
-    const close = event.target.closest(".close-bubble");
-
-    if (close) {
-        const post = close.closest(".post");
-        post.querySelector(".text-bubble").classList.remove("show");
-        post.querySelector(".bubble-button")
-            .setAttribute("aria-expanded", "false");
-    }
-
-});
-</script>
 <script>
 document.addEventListener("click", function(event) {
 
@@ -2426,8 +2390,7 @@ function toggleBubble() {
         .classList.toggle("show");
 }
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9880287056176748"
-     crossorigin="anonymous"></script>
+
 			
 
 <script>
@@ -2455,6 +2418,43 @@ function closePopup() {
             });
         });
     });
+</script>
+<script>
+document.addEventListener("click", function(event) {
+
+    // Enlarge button
+    const enlarge = event.target.closest(".bubble-button");
+
+    if (enlarge) {
+        const post = enlarge.closest(".post");
+        const bubble = post.querySelector(".text-bubble");
+        const content = post.querySelector(".article-content");
+        const output = bubble.querySelector(".bubble-content");
+
+        // Close other open bubbles
+        document.querySelectorAll(".text-bubble.show").forEach(item => {
+            item.classList.remove("show");
+            const button = item.closest(".post")
+                .querySelector(".bubble-button");
+            if (button) button.setAttribute("aria-expanded", "false");
+        });
+
+        output.innerHTML = content.innerHTML;
+        bubble.classList.add("show");
+        enlarge.setAttribute("aria-expanded", "true");
+    }
+
+    // Close button
+    const close = event.target.closest(".close-bubble");
+
+    if (close) {
+        const post = close.closest(".post");
+        post.querySelector(".text-bubble").classList.remove("show");
+        post.querySelector(".bubble-button")
+            .setAttribute("aria-expanded", "false");
+    }
+
+});
 </script>
 
 </body>
