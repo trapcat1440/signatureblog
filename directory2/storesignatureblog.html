@@ -11,7 +11,7 @@
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
     a{color:inherit}
     .site-header{padding:20px 16px 24px;background:linear-gradient(135deg,#103626,#1d6045);color:#fff;text-align:center}
-    .brand-image{display:block;width:min(88%,440px);height:auto;margin:0 auto 12px}
+    .brand-image{display:block;width:min(88%,200px);height:auto;margin:0 auto 12px}
     .site-header h1{margin:8px 0;font:700 clamp(1.7rem,4vw,2.6rem) Georgia,serif}
     .site-header p{margin:0;color:#f3e8ca}
     .header-rule{width:108px;height:3px;margin:16px auto 0;background:var(--gold)}
@@ -65,6 +65,27 @@
     .billboard-dots{position:absolute;z-index:5;right:0;bottom:10px;left:0;display:flex;justify-content:center;gap:8px}
     .billboard-dot{width:10px;height:10px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff70;cursor:pointer}
     .billboard-dot[aria-current="true"]{background:#fff}
+
+    /* Cosmic gold Reward Meter */
+    .reward-meter{grid-column:1/-1;position:relative;overflow:hidden;margin:4px 0 10px;padding:22px clamp(14px,3vw,34px) 25px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff4d5;text-align:center}
+    .reward-meter:before{content:"✦  ·  ✧      ✦       ·  ✧       ✦  ·  ✧";display:block;color:#f5d78d;letter-spacing:clamp(5px,2vw,18px);font-size:clamp(.7rem,2vw,1.1rem);opacity:.8}
+    .reward-meter-title{display:inline-block;margin:5px auto 18px;padding:7px 28px;border:2px solid #e2bd72;border-radius:18px;background:transparent;box-shadow:none;color:#ffe6a8;font:700 clamp(1.1rem,3vw,2rem) Georgia,serif;letter-spacing:.08em;text-shadow:0 2px 5px #000}
+    .reward-meter-stage{position:relative;width:min(900px,100%);margin:auto;padding:0 0 8px}
+    .reward-meter-track{position:relative;height:clamp(66px,12vw,118px);overflow:hidden;border:7px solid #bd9657;border-bottom-width:4px;border-radius:100% 100% 22px 22px/100% 100% 20px 20px;background:transparent;box-shadow:inset 0 0 18px #7adfff22}
+    .reward-meter-glow{position:absolute;left:5%;right:5%;bottom:13px;height:48%;border-radius:50% 50% 12px 12px;background:linear-gradient(90deg,#41d8ff,#977aff,#ef78dc);filter:blur(6px);opacity:.95}
+    .reward-meter-ticks{position:absolute;inset:8px 5% 12px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+    .reward-meter-ticks i{width:2px;height:18px;background:black;box-shadow:0 0 5px #fff}
+    .reward-meter-ticks i:nth-child(3n){height:29px}
+    .reward-meter-needle{position:absolute;left:50%;bottom:9px;width:5px;height:88%;border-radius:8px;background:linear-gradient(teal);box-shadow:0 0 13px #ffe28a;transform-origin:50% 100%;transform:translateX(-50%) rotate(-58deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+    .reward-meter-needle:after{content:"✦";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:25px;color:#ffe7a1;text-shadow:0 0 12px #fff}
+    .reward-meter-labels{display:flex;justify-content:space-between;margin:7px 5% 0;color:#f7d997;font-weight:700;font-size:clamp(.75rem,2vw,1rem)}
+    .reward-meter-current{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 17px;border:1px solid #e8c87c;border-radius:999px;background:transparent;color:#ffe8ad;font-weight:800;letter-spacing:.04em;box-shadow:none}
+    .reward-meter-current strong{font-size:1.3em;color:black}
+    .reward-meter-note{margin:8px 0 0;color:#d9d2ed;font-size:.76rem}
+    .product-reward-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:0 0 10px;padding:6px 11px;border:1px solid #d4a95e;border-radius:999px;background:radial-gradient(circle at 30% 20%,#593d83,#211a43 75%);box-shadow:0 2px 9px #4b2b6b2b;color:#ffe6a0;font-size:.8rem;font-weight:800;letter-spacing:.03em}
+    .product-reward-badge .spark{font-size:1.05rem;color:#fff1b9}
+    @media(max-width:700px){.reward-meter{padding:15px 10px 18px}.reward-meter-track{border-width:5px}.reward-meter-note{font-size:.7rem}}
+
     .listing{display:flex;min-width:0;overflow:hidden;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 3px 12px #1b35240b;transition:transform .18s ease,box-shadow .18s ease}
     .listing:hover{transform:translateY(-3px);box-shadow:0 8px 20px #1b35241a}
     .product-image-link{display:flex;height:220px;align-items:center;justify-content:center;padding:12px;background:#fff}
@@ -80,8 +101,7 @@
     .integration-placeholder strong{display:block;margin-bottom:5px;color:#34463a}
     .site-footer{padding:28px 16px;background:#123b2b;color:#f7f0df;text-align:center;font-size:.9rem}
     .site-footer p{margin:7px 0}
-    #christmas-snow{position:fixed;z-index:20;inset:0;overflow:hidden;pointer-events:none}
-    .snowflake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 4px #789;animation:fall linear infinite;opacity:.8}
+    
     @keyframes fall{to{transform:translateY(110vh) translateX(35px)}}
     @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:700px){main{width:94%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image-link{height:170px}.details{padding:11px}.details h2{font-size:.94rem}.buy-link{padding:10px 8px;font-size:.88rem}.billboard-track,.billboard-slide{min-height:150px}}
@@ -90,9 +110,9 @@
   </style>
 </head>
 <body>
-  <div id="christmas-snow" aria-hidden="true"></div>
+  
   <header class="site-header">
-    <img class="brand-image" src="https://i.postimg.cc/9Qd3NRsM/Signature-Blog-Store-(5).png" alt="Signature &amp; Letters Blog Marketplace">
+    <img class="brand-image" src="https://i.imghippo.com/files/pAm5784YCA.png" width="100" alt="Signature &amp; Letters Blog Marketplace">
     <h1>Signature &amp; Letters Blog Marketplace</h1>
     <p>Thoughtful finds, special offers &amp; featured favorites</p>
     <div class="header-rule" aria-hidden="true"></div>
@@ -114,33 +134,140 @@
   <!-- PARTNER LOGO SCROLLING BANNER
        Add each additional partner by copying a .header-partner block inside .partner-marquee-group.
        The script duplicates the group for a seamless continuous scroll. -->
-  <section class="partner-marquee" aria-label="Marketplace partners">
-     <span style="color: black; display: block; text-align: center;">Partners</span>
-    <div class="partner-marquee-track">
-      <div class="partner-marquee-group">
-        <div class="header-partner">
-          <a href="https://www.dpbolvw.net/click-101756007-17161412" target="_top" rel="noopener sponsored">
-            <img src="https://www.tqlkg.com/image-101756007-17390033" width="128" height="131" alt="Lighting New York | Save up to 70% Off with code: CYBER | Shop Now" loading="lazy">
-          </a>
-          <a href="https://www.anrdoezrs.net/click-101756007-17014325" target="_top">
-<img src="https://www.tqlkg.com/image-101756007-17014325" width="500" height="300" alt="DirectDeals Logo Banner" border="0"/></a>
-<a href="https://www.kqzyfj.com/click-101756007-17177438" target="_top">
-<img src="https://www.lduhtrp.net/image-101756007-17177438" width="88" height="31" alt="KSP Performance" border="0"/></a>
-<a href="https://www.tkqlhce.com/click-101756007-11944134" target="_top">
-<img src="https://www.tqlkg.com/image-101756007-11944134" width="150" height="40" alt="" border="0"/></a>
-<a href="https://www.jdoqocy.com/click-101756007-11921710" target="_top">
-<img src="https://www.lduhtrp.net/image-101756007-11921710" width="120" height="60" alt="" border="0"/></a>
 
-
-          
-          
-        </div>
-        <!-- ADD MORE PARTNER LOGOS HERE by copying the .header-partner block above. -->
-      </div>
-    </div>
-  </section>
 
   <main>
+    <section class="reward-meter" aria-label="Live reward multiplier meter">
+      <h2 class="reward-meter-title"><span style="color:red">Reward Gauge</span></h2>
+      
+<div class="reward-info">
+  <details>
+    <summary>
+      <span class="info-icon">ⓘ</span>
+      How Does the Reward Meter Work?
+      <span class="info-arrow">＋</span>
+    </summary>
+
+    <div class="reward-info-content">
+      <h3>See the value in collecting rewards </h3>
+
+      <p>
+        Enjoy both the item you desire &amp; get rewarded for making a purchase.
+      </p>
+
+      <h4>  What happens when I make a purchase?      </h4>
+      <p>
+        Every new on clothing , phones or food vouchers  have their own "hype" .
+        <span style="color:red">*The gauge changes so one item may be worth a lot more the following day and vice versa.</span>
+      </p>
+
+      <h4>Why Does the Gauge Change?</h4>
+      <p>
+        A 24 hour change gives anyone the ability to receive more points than they can , making our marketplace special &amp; unique.
+      </p>
+
+      <h4> Redeeming points smartly</h4>
+      <p>
+         Refer to our <a href="https://signaturelettermedia.xyz/directory2/rewardsdaily-signatureblog.html">rewards</a> page to learn rewards we offer.
+      </p>
+
+      <h4> Refund Policy⚠  </h4>
+      <p>
+        Contact the vendor or customer service with a purchase order. If more help is needed reach out <a href="mailto:signatureletterssblog@mail.com">here.</a>
+      </p>
+
+      <p class="reward-info-footer">
+        Shop your favorites!
+      </p>
+    </div>
+  </details>
+</div>
+
+<style>
+.reward-info {
+  width: 100%;
+  margin: 18px auto;
+  color: black;
+  font-family: inherit;
+}
+
+.reward-info details {
+  border: 1px solid rgba(190, 145, 255, .65);
+  border-radius: 12px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.reward-info summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 18px;
+  cursor: pointer;
+  list-style: none;
+  color: black;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.reward-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.reward-info .info-icon {
+  color: black;
+  font-size: 21px;
+}
+
+.reward-info .info-arrow {
+  margin-left: auto;
+  color: black;
+  font-size: 20px;
+}
+
+.reward-info details[open] .info-arrow {
+  transform: rotate(45deg);
+}
+
+.reward-info-content {
+  padding: 5px 20px 20px;
+  line-height: 1.65;
+  color: inherit;
+}
+
+.reward-info-content h3 {
+  color: black;
+  margin-top: 10px;
+}
+
+.reward-info-content h4 {
+  color: black;
+  margin: 18px 0 4px;
+}
+
+.reward-info-content p {
+  margin: 5px 0 12px;
+}
+
+.reward-info-footer {
+  color: black;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 22px !important;
+}
+</style>
+
+      <div class="reward-meter-stage" aria-hidden="true">
+        <div class="reward-meter-track">
+          <div class="reward-meter-glow"></div>
+          <div class="reward-meter-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="reward-meter-needle" id="reward-meter-needle"></div>
+        </div>
+        <div class="reward-meter-labels"><span style="color:black">10x</span><span style="color:black">25x</span><span style="color:black">50x</span><span style="color:black">75x</span><span style="color:black">100x</span></div>
+      </div>
+      <div class="reward-meter-current" aria-live="polite"><span style="color:black">CURRENT FEATURED LEVEL: <strong id="reward-meter-value">50x</strong></div>
+      <p class="reward-meter-note">Explore product reward multipliers below. The featured meter updates automatically.</p>
+    </section>
     <section id="product-grid" class="product-grid" aria-label="Marketplace products">
       <!-- Billboard #1 is inserted here automatically. A new billboard follows every six products. -->
     </section>
@@ -645,6 +772,23 @@ const detections = scanResults
     const grid = document.getElementById("product-grid");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // The featured level is consistent for everyone and changes once every 24 hours.
+    // It advances at 00:00 UTC, so refreshing the page does not reset the daily level.
+    const meterNeedle = document.getElementById("reward-meter-needle");
+    const meterValue = document.getElementById("reward-meter-value");
+    const meterLevels = [10, 25, 50, 75, 100];
+    const meterAngles = [-58, -29, 0, 29, 58];
+    function updateDailyRewardMeter() {
+      const dayNumber = Math.floor(Date.now() / 86400000);
+      const meterIndex = dayNumber % meterLevels.length;
+      if (meterNeedle) meterNeedle.style.transform = `translateX(-50%) rotate(${meterAngles[meterIndex]}deg)`;
+      if (meterValue) meterValue.textContent = `${meterLevels[meterIndex]}x`;
+      const now = new Date();
+      const nextUtcMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      window.setTimeout(updateDailyRewardMeter, Math.max(1000, nextUtcMidnight - Date.now() + 100));
+    }
+    updateDailyRewardMeter();
+
     // Duplicate the partner group so the logo banner scrolls seamlessly.
     const partnerTrack = document.querySelector(".partner-marquee-track");
     const partnerGroup = partnerTrack?.querySelector(".partner-marquee-group");
@@ -744,6 +888,18 @@ const detections = scanResults
       details.className = "details";
       const title = document.createElement("h2");
       title.textContent = product.title;
+      const multiplierLevels = [10, 25, 50, 75, 100];
+      const multiplier = multiplierLevels[index % multiplierLevels.length];
+      const rewardBadge = document.createElement("div");
+      rewardBadge.className = "product-reward-badge";
+      rewardBadge.setAttribute("aria-label", `${multiplier} times reward points multiplier`);
+      const spark = document.createElement("span");
+      spark.className = "spark";
+      spark.textContent = "✦";
+      const badgeText = document.createElement("span");
+      badgeText.textContent = `${multiplier}x REWARD POINTS`;
+      rewardBadge.append(spark, badgeText);
+
       const employee = document.createElement("p");
       employee.className = "employee";
       employee.textContent = product.employee ? `Featured by: ${product.employee}` : "";
@@ -755,7 +911,7 @@ const detections = scanResults
       buy.rel = "sponsored noopener";
       buy.textContent = "Shop Now";
 
-      details.append(title, employee, buy);
+      details.append(title, rewardBadge, employee, buy);
       card.append(imageLink, details);
       return card;
     }
@@ -771,6 +927,7 @@ const detections = scanResults
     });
 
     // Decorative snow. Respects reduced-motion preferences.
+   
     if (!reducedMotion) {
       const snow = document.getElementById("christmas-snow");
       for (let i = 0; i < 34; i++) {
@@ -783,7 +940,10 @@ const detections = scanResults
         flake.style.animationDelay = `${Math.random() * -18}s`;
         snow.appendChild(flake);
       }
+   
+   
     }
   </script>
+  <script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
 </body>
 </html>
